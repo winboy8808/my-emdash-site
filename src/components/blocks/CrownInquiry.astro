@@ -1,0 +1,17 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import { localeFromPath } from "../../i18n";
+import InquiryForm from "../crown/InquiryForm.astro";
+import SectionHeader from "../crown/SectionHeader.astro";
+
+type Props = BlockComponentProps<any>;
+const { value } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<section id={value.anchor_id || "inquiry"} class="sheet-section crown-section">
+	<div class="container container--narrow">
+		<SectionHeader headline={value.headline} subheadline={value.subheadline} />
+		<InquiryForm locale={locale} />
+	</div>
+</section>

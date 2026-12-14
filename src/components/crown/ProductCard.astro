@@ -1,0 +1,39 @@
+---
+import { Icon } from "astro-iconset/components";
+import { Image } from "emdash/ui";
+import { localize, t, type Locale } from "../../i18n";
+import { hasImage, type Entry, type ProductData } from "../../lib/content";
+
+interface Props {
+	product: Entry<ProductData>;
+	locale: Locale;
+}
+const { product, locale } = Astro.props;
+const href = localize(`/products/${product.id}`, locale);
+const d = product.data;
+---
+
+<li class="card card--lift pcard">
+	<a href={href} class="pcard__link">
+		<div class="pcard__media">
+			{
+				hasImage(d.image) ? (
+					<Image image={d.image as any} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px" />
+				) : (
+					<div class="pcard__placeholder" aria-hidden="true">
+						<span>{d.title}</span>
+					</div>
+				)
+			}
+			{d.tag && <span class="pcard__tag">{d.tag}</span>}
+		</div>
+		<div class="pcard__body">
+			<h3 class="pcard__title">{d.title}</h3>
+			{d.summary && <p class="pcard__summary">{d.summary}</p>}
+			<span class="pcard__more">
+				{t("viewDetails", locale)}
+				<Icon name="ph:arrow-right" aria-hidden="true" />
+			</span>
+		</div>
+	</a>
+</li>

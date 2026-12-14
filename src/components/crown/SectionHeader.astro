@@ -1,0 +1,23 @@
+---
+interface Props {
+	eyebrow?: string | null;
+	headline?: string | null;
+	subheadline?: string | null;
+	as?: "h1" | "h2";
+}
+const { eyebrow, headline, subheadline, as: Tag = "h2" } = Astro.props;
+---
+
+<header class="section-header">
+	{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+	{
+		headline && (
+			<Tag class="section-headline">
+				{headline}
+				{subheadline && " "}
+				{subheadline && <span class="section-headline__muted">{subheadline}</span>}
+			</Tag>
+		)
+	}
+	<slot />
+</header>

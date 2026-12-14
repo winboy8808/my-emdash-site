@@ -1,0 +1,105 @@
+---
+import { Icon } from "astro-iconset/components";
+import { CONTACT, t, type Locale } from "../../i18n";
+import { listProducts } from "../../lib/content";
+
+interface Props {
+	locale: Locale;
+	/** Product slug to preselect (from ?product=). */
+	selected?: string | null;
+}
+const { locale } = Astro.props;
+const selected = Astro.props.selected ?? Astro.url.searchParams.get("product");
+const { entries: products } = await listProducts(locale);
+const msg = {
+	sending: t("formSending", locale),
+	sent: t("formSent", locale),
+	fail: t("formFail", locale),
+	empty: t("formEmpty", locale),
+	badEmail: t("formBadEmail", locale),
+};
+---
+
+<form class="card inquiry" data-inquiry data-api={CONTACT.inquiryApi} data-lang={locale} data-msg={JSON.stringify(msg)} novalidate>
+	<div class="inquiry__row">
+		<label class="field">
+			<span class="field__label">{t("formName", locale)}</span>
+			<input name="name" required maxlength="100" autocomplete="name" placeholder={t("formNamePh", locale)} />
+		</label>
+		<label class="field">
+			<span class="field__label">{t("formPhone", locale)}</span>
+			<input name="phone" maxlength="50" autocomplete="tel" inputmode="tel" placeholder="+855 ..." />
+		</label>
+	</div>
+	<div class="inquiry__row">
+		<label class="field">
+			<span class="field__label">{t("formEmail", locale)}</span>
+			<input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@company.com" />
+		</label>
+		<label class="field">
+			<span class="field__label">{t("formProduct", locale)}</span>
+			<select name="product">
+				<option value="">{t("formProductPh", locale)}</option>
+				{products.map((p) => <option value={p.id} selected={p.id === selected}>{p.data.title}</option>)}
+				<option value="other">{t("formOther", locale)}</option>
+			</select>
+		</label>
+	</div>
+	<label class="field">
+		<span class="field__label">{t("formMessage", locale)}</span>
+		<textarea name="message" required rows="5" maxlength="5000" placeholder={t("formMessagePh", locale)}></textarea>
+	</label>
+	<div class="inquiry__actions">
+		<button type="submit" class="btn btn-lg">{t("formSubmit", locale)}</button>
+		<a class="btn btn-lg btn-secondary" href={CONTACT.telegram} target="_blank" rel="noopener noreferrer">
+			<Icon name="ph:telegram-logo" aria-hidden="true" />
+			{t("chatTelegram", locale)}
+		</a>
+	</div>
+	<p class="inquiry__note" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+	const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	for (const form of document.querySelectorAll<HTMLFormElement>("form[data-inquiry]")) {
+		const note = form.querySelector<HTMLElement>(".inquiry__note")!;
+		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const msg = JSON.parse(form.dataset.msg || "{}");
+		const show = (text: string, kind = "") => {
+			note.textContent = text;
+			note.dataset.kind = kind;
+		};
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			const fd = new FormData(form);
+			const get = (k: string) => String(fd.get(k) ?? "").trim();
+			const body = {
+				name: get("name"),
+				phone: get("phone"),
+				email: get("email"),
+				product: get("product"),
+				message: get("message"),
+				page: location.host + location.pathname,
+				lang: form.dataset.lang,
+			};
+			if (!body.name || !body.email || !body.message) return show(msg.empty, "error");
+			if (!EMAIL.test(body.email)) return show(msg.badEmail, "error");
+			button.disabled = true;
+			show(msg.sending);
+			try {
+				const res = await fetch(form.dataset.api!, {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify(body),
+				});
+				if (!res.ok) throw new Error(String(res.status));
+				form.reset();
+				show(msg.sent, "success");
+			} catch {
+				show(msg.fail, "error");
+			} finally {
+				button.disabled = false;
+			}
+		});
+	}
+</script>

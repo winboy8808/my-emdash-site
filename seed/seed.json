@@ -1,0 +1,4441 @@
+{
+ "$schema": "https://emdashcms.com/seed.schema.json",
+ "version": "1",
+ "meta": {
+  "name": "CROWN SmartDoor & CleanRoom",
+  "description": "Trilingual company site for CROWN, Phnom Penh",
+  "author": "CROWN"
+ },
+ "settings": {
+  "title": "CROWN",
+  "tagline": "SmartDoor & CleanRoom Solutions · Phnom Penh",
+  "seo": {
+   "titleSeparator": "|"
+  }
+ },
+ "blockTypes": [
+  {
+   "slug": "marketing_hero",
+   "label": "Hero",
+   "description": "A prominent page introduction with optional calls to action and media",
+   "icon": "sparkle",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string",
+       "required": true
+      },
+      {
+       "slug": "subheadline",
+       "label": "Subheadline",
+       "type": "text"
+      },
+      {
+       "slug": "primary_cta_label",
+       "label": "Primary button text",
+       "type": "string"
+      },
+      {
+       "slug": "primary_cta_url",
+       "label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+       }
+      },
+      {
+       "slug": "secondary_cta_label",
+       "label": "Secondary button text",
+       "type": "string"
+      },
+      {
+       "slug": "secondary_cta_url",
+       "label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+       }
+      },
+      {
+       "slug": "image",
+       "label": "Image",
+       "type": "image"
+      },
+      {
+       "slug": "image_caption",
+       "label": "Image caption (shown on the photo)",
+       "type": "string"
+      },
+      {
+       "slug": "eyebrow",
+       "label": "Announcement (shown above the headline)",
+       "type": "string"
+      },
+      {
+       "slug": "eyebrow_url",
+       "label": "Announcement link (starts with /, https://, mailto:, tel: or #)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+       }
+      },
+      {
+       "slug": "centered",
+       "label": "Center the layout",
+       "type": "boolean",
+       "defaultValue": false
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_features",
+   "label": "Features",
+   "description": "A grid of product or service features",
+   "icon": "squares-four",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string",
+       "required": true
+      },
+      {
+       "slug": "subheadline",
+       "label": "Second sentence (shown muted after the headline)",
+       "type": "text"
+      },
+      {
+       "slug": "eyebrow",
+       "label": "Label above headline",
+       "type": "string"
+      },
+      {
+       "slug": "features",
+       "label": "Features",
+       "type": "repeater",
+       "required": true,
+       "validation": {
+        "minItems": 1,
+        "maxItems": 12,
+        "subFields": [
+         {
+          "slug": "icon",
+          "label": "Icon",
+          "type": "select",
+          "required": true,
+          "options": [
+           "zap",
+           "shield",
+           "users",
+           "chart",
+           "code",
+           "globe",
+           "heart",
+           "star",
+           "check",
+           "lock",
+           "clock",
+           "cloud",
+           "building",
+           "leaf",
+           "gauge",
+           "thermometer",
+           "plug",
+           "bell",
+           "file",
+           "sun",
+           "trend"
+          ]
+         },
+         {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "description",
+          "label": "Description (leave a blank line between paragraphs)",
+          "type": "text",
+          "required": true
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_testimonials",
+   "label": "Testimonials",
+   "description": "Customer quotes and attribution. The first quote is shown large",
+   "icon": "quotes",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Section label (small text above the quotes)",
+       "type": "string"
+      },
+      {
+       "slug": "testimonials",
+       "label": "Testimonials",
+       "type": "repeater",
+       "required": true,
+       "validation": {
+        "minItems": 1,
+        "maxItems": 12,
+        "subFields": [
+         {
+          "slug": "quote",
+          "label": "Quote (leave a blank line between paragraphs)",
+          "type": "text",
+          "required": true
+         },
+         {
+          "slug": "author",
+          "label": "Author name",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "role",
+          "label": "Role or title",
+          "type": "string"
+         },
+         {
+          "slug": "company",
+          "label": "Company",
+          "type": "string"
+         },
+         {
+          "slug": "avatar",
+          "label": "Avatar (initials show when empty)",
+          "type": "image"
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_pricing",
+   "label": "Pricing",
+   "description": "A comparison of up to three pricing plans",
+   "icon": "tag",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "plans",
+       "label": "Plans",
+       "type": "repeater",
+       "required": true,
+       "validation": {
+        "minItems": 1,
+        "maxItems": 3,
+        "subFields": [
+         {
+          "slug": "name",
+          "label": "Plan name",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "price",
+          "label": "Price",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "period",
+          "label": "Period",
+          "type": "string"
+         },
+         {
+          "slug": "description",
+          "label": "Description (leave a blank line between paragraphs)",
+          "type": "text"
+         },
+         {
+          "slug": "features",
+          "label": "Features (one per line)",
+          "type": "text"
+         },
+         {
+          "slug": "cta_label",
+          "label": "Button text",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "cta_url",
+          "label": "Button link (starts with /, https://, mailto:, tel: or #)",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "highlighted",
+          "label": "Highlight this plan",
+          "type": "boolean"
+         },
+         {
+          "slug": "badge",
+          "label": "Badge text, for example Most popular",
+          "type": "string"
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_faq",
+   "label": "FAQ",
+   "description": "A list of frequently asked questions",
+   "icon": "question",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "subheadline",
+       "label": "Subheadline",
+       "type": "text"
+      },
+      {
+       "slug": "items",
+       "label": "Questions",
+       "type": "repeater",
+       "required": true,
+       "validation": {
+        "minItems": 1,
+        "maxItems": 12,
+        "subFields": [
+         {
+          "slug": "question",
+          "label": "Question",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "answer",
+          "label": "Answer (leave a blank line between paragraphs)",
+          "type": "text",
+          "required": true
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_logos",
+   "label": "Logo wall",
+   "description": "A scrolling row of customer or partner logos. Names without a logo show as text",
+   "icon": "buildings",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Section label (small text above the logos)",
+       "type": "string"
+      },
+      {
+       "slug": "logos",
+       "label": "Logos",
+       "type": "repeater",
+       "required": true,
+       "validation": {
+        "minItems": 1,
+        "maxItems": 24,
+        "subFields": [
+         {
+          "slug": "name",
+          "label": "Company name",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "logo",
+          "label": "Logo",
+          "type": "image"
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_split",
+   "label": "Text and image",
+   "description": "A headline, copy and checklist beside a photo",
+   "icon": "square-half",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string",
+       "required": true
+      },
+      {
+       "slug": "eyebrow",
+       "label": "Label above headline",
+       "type": "string"
+      },
+      {
+       "slug": "body",
+       "label": "Body (leave a blank line between paragraphs)",
+       "type": "text"
+      },
+      {
+       "slug": "points",
+       "label": "Checklist (one item per line)",
+       "type": "text"
+      },
+      {
+       "slug": "cta_label",
+       "label": "Link text",
+       "type": "string"
+      },
+      {
+       "slug": "cta_url",
+       "label": "Link (starts with /, https://, mailto:, tel: or #)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+       }
+      },
+      {
+       "slug": "image",
+       "label": "Image",
+       "type": "image"
+      },
+      {
+       "slug": "image_caption",
+       "label": "Image caption (shown on the photo)",
+       "type": "string"
+      },
+      {
+       "slug": "image_first",
+       "label": "Show the image first",
+       "type": "boolean",
+       "defaultValue": false
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_stats",
+   "label": "Stats",
+   "description": "Headline numbers on a dark panel",
+   "icon": "chart-bar",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "subheadline",
+       "label": "Second sentence (shown muted after the headline)",
+       "type": "text"
+      },
+      {
+       "slug": "stats",
+       "label": "Stats",
+       "type": "repeater",
+       "required": true,
+       "validation": {
+        "minItems": 1,
+        "maxItems": 6,
+        "subFields": [
+         {
+          "slug": "value",
+          "label": "Value",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "label",
+          "label": "Label",
+          "type": "string",
+          "required": true
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_cta",
+   "label": "Call to action",
+   "description": "A closing call to action over a photo or dark panel",
+   "icon": "cursor-click",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string",
+       "required": true
+      },
+      {
+       "slug": "body",
+       "label": "Body (leave a blank line between paragraphs)",
+       "type": "text"
+      },
+      {
+       "slug": "primary_cta_label",
+       "label": "Primary button text",
+       "type": "string"
+      },
+      {
+       "slug": "primary_cta_url",
+       "label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+       }
+      },
+      {
+       "slug": "secondary_cta_label",
+       "label": "Secondary button text",
+       "type": "string"
+      },
+      {
+       "slug": "secondary_cta_url",
+       "label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+       }
+      },
+      {
+       "slug": "image",
+       "label": "Background image",
+       "type": "image"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_contact",
+   "label": "Contact options",
+   "description": "Cards that point readers to the right email address, phone number or page",
+   "icon": "address-book",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "eyebrow",
+       "label": "Label above headline",
+       "type": "string"
+      },
+      {
+       "slug": "subheadline",
+       "label": "Subheadline",
+       "type": "text"
+      },
+      {
+       "slug": "options",
+       "label": "Contact options",
+       "type": "repeater",
+       "required": true,
+       "validation": {
+        "minItems": 1,
+        "maxItems": 6,
+        "subFields": [
+         {
+          "slug": "icon",
+          "label": "Icon",
+          "type": "select",
+          "required": true,
+          "options": [
+           "email",
+           "support",
+           "sales",
+           "phone",
+           "chat",
+           "location"
+          ]
+         },
+         {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "description",
+          "label": "Description (leave a blank line between paragraphs)",
+          "type": "text"
+         },
+         {
+          "slug": "link_label",
+          "label": "Link text",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "link_url",
+          "label": "Link (starts with /, https://, mailto:, tel: or #)",
+          "type": "url",
+          "required": true
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "marketing_text",
+   "label": "Text",
+   "description": "Long-form text with headings, lists and links, for pages like About or Privacy",
+   "icon": "article",
+   "category": "Marketing",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "body",
+       "label": "Body",
+       "type": "portableText",
+       "required": true
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#pricing)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "crown_products",
+   "label": "Product grid",
+   "description": "Cards for every published product, in sort order",
+   "icon": "squares-four",
+   "category": "CROWN",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "eyebrow",
+       "label": "Eyebrow",
+       "type": "string"
+      },
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "subheadline",
+       "label": "Subheadline",
+       "type": "text"
+      },
+      {
+       "slug": "limit",
+       "label": "How many products (0 = all)",
+       "type": "integer"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#products)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "crown_news",
+   "label": "Latest news",
+   "description": "The newest articles from the News collection",
+   "icon": "newspaper",
+   "category": "CROWN",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "eyebrow",
+       "label": "Eyebrow",
+       "type": "string"
+      },
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "subheadline",
+       "label": "Subheadline",
+       "type": "text"
+      },
+      {
+       "slug": "limit",
+       "label": "How many articles",
+       "type": "integer"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#products)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "crown_projects",
+   "label": "Project cases",
+   "description": "Cards from the Projects collection (hidden when there are none)",
+   "icon": "buildings",
+   "category": "CROWN",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "eyebrow",
+       "label": "Eyebrow",
+       "type": "string"
+      },
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "subheadline",
+       "label": "Subheadline",
+       "type": "text"
+      },
+      {
+       "slug": "limit",
+       "label": "How many projects (0 = all)",
+       "type": "integer"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#products)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "crown_inquiry",
+   "label": "Inquiry form",
+   "description": "Quote request form, saved to the inquiries database",
+   "icon": "envelope",
+   "category": "CROWN",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "subheadline",
+       "label": "Subheadline",
+       "type": "text"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (lowercase, for links like /#products)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "slug": "pages",
+   "label": "Pages",
+   "labelSingular": "Page",
+   "urlPattern": "/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "seo"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "content",
+     "label": "Content",
+     "type": "blocks",
+     "validation": {
+      "allowedTypes": [
+       "marketing_hero",
+       "marketing_features",
+       "marketing_testimonials",
+       "marketing_pricing",
+       "marketing_faq",
+       "marketing_logos",
+       "marketing_split",
+       "marketing_stats",
+       "marketing_cta",
+       "marketing_contact",
+       "marketing_text",
+       "crown_products",
+       "crown_news",
+       "crown_projects",
+       "crown_inquiry"
+      ],
+      "maxItems": 30
+     }
+    }
+   ]
+  },
+  {
+   "slug": "products",
+   "label": "Products",
+   "labelSingular": "Product",
+   "urlPattern": "/products/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "seo",
+    "search"
+   ],
+   "sortOrder": 1,
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Product name",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "tag",
+     "label": "Category tag",
+     "type": "string"
+    },
+    {
+     "slug": "summary",
+     "label": "Short summary (card text)",
+     "type": "text",
+     "searchable": true
+    },
+    {
+     "slug": "image",
+     "label": "Main photo",
+     "type": "image",
+     "translatable": false
+    },
+    {
+     "slug": "intro",
+     "label": "Overview (blank line between paragraphs)",
+     "type": "text",
+     "searchable": true
+    },
+    {
+     "slug": "specs",
+     "label": "Technical specifications",
+     "type": "repeater",
+     "validation": {
+      "subFields": [
+       {
+        "slug": "label",
+        "label": "Parameter",
+        "type": "string",
+        "required": true
+       },
+       {
+        "slug": "value",
+        "label": "Value",
+        "type": "string",
+        "required": true
+       }
+      ]
+     }
+    },
+    {
+     "slug": "features",
+     "label": "Key features (one per line)",
+     "type": "text"
+    },
+    {
+     "slug": "applications",
+     "label": "Applications (one per line)",
+     "type": "text"
+    },
+    {
+     "slug": "sort_order",
+     "label": "Sort order (small numbers first)",
+     "type": "integer",
+     "translatable": false
+    }
+   ]
+  },
+  {
+   "slug": "projects",
+   "label": "Projects",
+   "labelSingular": "Project",
+   "urlPattern": "/projects/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "seo",
+    "search"
+   ],
+   "sortOrder": 2,
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Project name",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "client",
+     "label": "Client",
+     "type": "string"
+    },
+    {
+     "slug": "location",
+     "label": "Location",
+     "type": "string"
+    },
+    {
+     "slug": "industry",
+     "label": "Industry",
+     "type": "string"
+    },
+    {
+     "slug": "year",
+     "label": "Year completed",
+     "type": "string",
+     "translatable": false
+    },
+    {
+     "slug": "summary",
+     "label": "Short summary (card text)",
+     "type": "text"
+    },
+    {
+     "slug": "image",
+     "label": "Cover photo",
+     "type": "image",
+     "translatable": false
+    },
+    {
+     "slug": "scope",
+     "label": "Products and scope (one per line)",
+     "type": "text"
+    },
+    {
+     "slug": "body",
+     "label": "Project story",
+     "type": "portableText",
+     "searchable": true
+    }
+   ]
+  },
+  {
+   "slug": "news",
+   "label": "News",
+   "labelSingular": "Article",
+   "urlPattern": "/news/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "seo",
+    "search",
+    "scheduling"
+   ],
+   "sortOrder": 3,
+   "dateField": "date",
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "date",
+     "label": "Date",
+     "type": "datetime",
+     "translatable": false
+    },
+    {
+     "slug": "excerpt",
+     "label": "Excerpt",
+     "type": "text"
+    },
+    {
+     "slug": "image",
+     "label": "Cover photo",
+     "type": "image",
+     "translatable": false
+    },
+    {
+     "slug": "body",
+     "label": "Article",
+     "type": "portableText",
+     "searchable": true
+    }
+   ]
+  }
+ ],
+ "menus": [
+  {
+   "id": "menu:primary:en",
+   "name": "primary",
+   "label": "Primary Navigation",
+   "locale": "en",
+   "items": [
+    {
+     "type": "custom",
+     "label": "Home",
+     "url": "/"
+    },
+    {
+     "type": "custom",
+     "label": "Products",
+     "url": "/products"
+    },
+    {
+     "type": "custom",
+     "label": "Solutions",
+     "url": "/#solutions"
+    },
+    {
+     "type": "custom",
+     "label": "News",
+     "url": "/news"
+    },
+    {
+     "type": "custom",
+     "label": "Contact",
+     "url": "/contact"
+    },
+    {
+     "type": "custom",
+     "label": "Get Quote",
+     "url": "/contact#inquiry",
+     "cssClasses": "button"
+    }
+   ]
+  },
+  {
+   "id": "menu:footer_product:en",
+   "name": "footer_product",
+   "label": "Products",
+   "locale": "en",
+   "items": [
+    {
+     "type": "custom",
+     "label": "Automatic Sliding Doors",
+     "url": "/products/sliding-doors"
+    },
+    {
+     "type": "custom",
+     "label": "Hermetic Automatic Doors",
+     "url": "/products/hermetic-doors"
+    },
+    {
+     "type": "custom",
+     "label": "Modular Operating Rooms",
+     "url": "/products/operating-rooms"
+    },
+    {
+     "type": "custom",
+     "label": "Cleanroom HVAC Systems",
+     "url": "/products/cleanroom-hvac"
+    },
+    {
+     "type": "custom",
+     "label": "Cleanroom Sandwich Panels",
+     "url": "/products/sandwich-panels"
+    },
+    {
+     "type": "custom",
+     "label": "Air Showers & Pass Boxes",
+     "url": "/products/air-showers"
+    }
+   ]
+  },
+  {
+   "id": "menu:footer_company:en",
+   "name": "footer_company",
+   "label": "Company",
+   "locale": "en",
+   "items": [
+    {
+     "type": "custom",
+     "label": "About Us",
+     "url": "/#about"
+    },
+    {
+     "type": "custom",
+     "label": "Solutions",
+     "url": "/#solutions"
+    },
+    {
+     "type": "custom",
+     "label": "News",
+     "url": "/news"
+    },
+    {
+     "type": "custom",
+     "label": "Get Quote",
+     "url": "/contact#inquiry"
+    }
+   ]
+  },
+  {
+   "id": "menu:footer_support:en",
+   "name": "footer_support",
+   "label": "Contact",
+   "locale": "en",
+   "items": [
+    {
+     "type": "custom",
+     "label": "Telegram",
+     "url": "https://t.me/cacrown",
+     "target": "_blank"
+    },
+    {
+     "type": "custom",
+     "label": "+855 98 297 686",
+     "url": "tel:+85598297686"
+    },
+    {
+     "type": "custom",
+     "label": "winboy8808@gmail.com",
+     "url": "mailto:winboy8808@gmail.com"
+    },
+    {
+     "type": "custom",
+     "label": "C51, Dingfeng Market, Phnom Penh",
+     "url": "/contact"
+    }
+   ]
+  },
+  {
+   "id": "menu:primary:zh",
+   "name": "primary",
+   "label": "Primary Navigation",
+   "locale": "zh",
+   "items": [
+    {
+     "type": "custom",
+     "label": "首页",
+     "url": "/zh/"
+    },
+    {
+     "type": "custom",
+     "label": "产品中心",
+     "url": "/zh/products"
+    },
+    {
+     "type": "custom",
+     "label": "行业方案",
+     "url": "/zh/#solutions"
+    },
+    {
+     "type": "custom",
+     "label": "新闻动态",
+     "url": "/zh/news"
+    },
+    {
+     "type": "custom",
+     "label": "联系我们",
+     "url": "/zh/contact"
+    },
+    {
+     "type": "custom",
+     "label": "获取报价",
+     "url": "/zh/contact#inquiry",
+     "cssClasses": "button"
+    }
+   ],
+   "translationOf": "menu:primary:en"
+  },
+  {
+   "id": "menu:footer_product:zh",
+   "name": "footer_product",
+   "label": "产品",
+   "locale": "zh",
+   "items": [
+    {
+     "type": "custom",
+     "label": "自动感应玻璃门",
+     "url": "/zh/products/sliding-doors"
+    },
+    {
+     "type": "custom",
+     "label": "气密洁净自动门",
+     "url": "/zh/products/hermetic-doors"
+    },
+    {
+     "type": "custom",
+     "label": "洁净手术室系统",
+     "url": "/zh/products/operating-rooms"
+    },
+    {
+     "type": "custom",
+     "label": "洁净空调系统",
+     "url": "/zh/products/cleanroom-hvac"
+    },
+    {
+     "type": "custom",
+     "label": "洁净室夹芯板",
+     "url": "/zh/products/sandwich-panels"
+    },
+    {
+     "type": "custom",
+     "label": "风淋室与传递窗",
+     "url": "/zh/products/air-showers"
+    }
+   ],
+   "translationOf": "menu:footer_product:en"
+  },
+  {
+   "id": "menu:footer_company:zh",
+   "name": "footer_company",
+   "label": "公司",
+   "locale": "zh",
+   "items": [
+    {
+     "type": "custom",
+     "label": "关于我们",
+     "url": "/zh/#about"
+    },
+    {
+     "type": "custom",
+     "label": "行业方案",
+     "url": "/zh/#solutions"
+    },
+    {
+     "type": "custom",
+     "label": "新闻动态",
+     "url": "/zh/news"
+    },
+    {
+     "type": "custom",
+     "label": "获取报价",
+     "url": "/zh/contact#inquiry"
+    }
+   ],
+   "translationOf": "menu:footer_company:en"
+  },
+  {
+   "id": "menu:footer_support:zh",
+   "name": "footer_support",
+   "label": "联系",
+   "locale": "zh",
+   "items": [
+    {
+     "type": "custom",
+     "label": "Telegram",
+     "url": "https://t.me/cacrown",
+     "target": "_blank"
+    },
+    {
+     "type": "custom",
+     "label": "+855 98 297 686",
+     "url": "tel:+85598297686"
+    },
+    {
+     "type": "custom",
+     "label": "winboy8808@gmail.com",
+     "url": "mailto:winboy8808@gmail.com"
+    },
+    {
+     "type": "custom",
+     "label": "金边鼎丰市场 C51",
+     "url": "/zh/contact"
+    }
+   ],
+   "translationOf": "menu:footer_support:en"
+  },
+  {
+   "id": "menu:primary:km",
+   "name": "primary",
+   "label": "Primary Navigation",
+   "locale": "km",
+   "items": [
+    {
+     "type": "custom",
+     "label": "ទំព័រដើម",
+     "url": "/km/"
+    },
+    {
+     "type": "custom",
+     "label": "ផលិតផល",
+     "url": "/km/products"
+    },
+    {
+     "type": "custom",
+     "label": "ដំណោះស្រាយ",
+     "url": "/km/#solutions"
+    },
+    {
+     "type": "custom",
+     "label": "ព័ត៌មាន",
+     "url": "/km/news"
+    },
+    {
+     "type": "custom",
+     "label": "ទំនាក់ទំនង",
+     "url": "/km/contact"
+    },
+    {
+     "type": "custom",
+     "label": "ស្នើសម្រង់តម្លៃ",
+     "url": "/km/contact#inquiry",
+     "cssClasses": "button"
+    }
+   ],
+   "translationOf": "menu:primary:en"
+  },
+  {
+   "id": "menu:footer_product:km",
+   "name": "footer_product",
+   "label": "ផលិតផល",
+   "locale": "km",
+   "items": [
+    {
+     "type": "custom",
+     "label": "ទ្វាររអិលស្វ័យប្រវត្តិ",
+     "url": "/km/products/sliding-doors"
+    },
+    {
+     "type": "custom",
+     "label": "ទ្វារបិទជិតស្វ័យប្រវត្តិ",
+     "url": "/km/products/hermetic-doors"
+    },
+    {
+     "type": "custom",
+     "label": "ប្រព័ន្ធបន្ទប់វះកាត់ស្អាត",
+     "url": "/km/products/operating-rooms"
+    },
+    {
+     "type": "custom",
+     "label": "ប្រព័ន្ធម៉ាស៊ីនត្រជាក់បន្ទប់ស្អាត",
+     "url": "/km/products/cleanroom-hvac"
+    },
+    {
+     "type": "custom",
+     "label": "បន្ទះសាំងវិចបន្ទប់ស្អាត",
+     "url": "/km/products/sandwich-panels"
+    },
+    {
+     "type": "custom",
+     "label": "ផ្កាឈូកខ្យល់ និងប្រអប់ឆ្លងសម្ភារៈ",
+     "url": "/km/products/air-showers"
+    }
+   ],
+   "translationOf": "menu:footer_product:en"
+  },
+  {
+   "id": "menu:footer_company:km",
+   "name": "footer_company",
+   "label": "ក្រុមហ៊ុន",
+   "locale": "km",
+   "items": [
+    {
+     "type": "custom",
+     "label": "អំពីយើង",
+     "url": "/km/#about"
+    },
+    {
+     "type": "custom",
+     "label": "ដំណោះស្រាយ",
+     "url": "/km/#solutions"
+    },
+    {
+     "type": "custom",
+     "label": "ព័ត៌មាន",
+     "url": "/km/news"
+    },
+    {
+     "type": "custom",
+     "label": "ស្នើសម្រង់តម្លៃ",
+     "url": "/km/contact#inquiry"
+    }
+   ],
+   "translationOf": "menu:footer_company:en"
+  },
+  {
+   "id": "menu:footer_support:km",
+   "name": "footer_support",
+   "label": "ទំនាក់ទំនង",
+   "locale": "km",
+   "items": [
+    {
+     "type": "custom",
+     "label": "Telegram",
+     "url": "https://t.me/cacrown",
+     "target": "_blank"
+    },
+    {
+     "type": "custom",
+     "label": "+855 98 297 686",
+     "url": "tel:+85598297686"
+    },
+    {
+     "type": "custom",
+     "label": "winboy8808@gmail.com",
+     "url": "mailto:winboy8808@gmail.com"
+    },
+    {
+     "type": "custom",
+     "label": "C51, Dingfeng Market, Phnom Penh",
+     "url": "/km/contact"
+    }
+   ],
+   "translationOf": "menu:footer_support:en"
+  }
+ ],
+ "content": {
+  "pages": [
+   {
+    "id": "pages:home:en",
+    "slug": "home",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Home",
+     "content": [
+      {
+       "_type": "marketing_hero",
+       "_version": 1,
+       "_key": "hero",
+       "eyebrow": "CROWN SMARTDOOR & CLEANROOM",
+       "headline": "SmartDoor & CleanRoom Solutions",
+       "subheadline": "Automatic doors, glass, cleanroom doors, operating rooms and cleanroom HVAC — supplied and installed by one team in Phnom Penh.",
+       "primary_cta_label": "Explore Products",
+       "primary_cta_url": "/products",
+       "secondary_cta_label": "Request a Quote",
+       "secondary_cta_url": "/contact",
+       "centered": false,
+       "image": {
+        "$media": {
+         "url": "https://cacrown.com/images/hero-storefront.jpg",
+         "alt": "CROWN automatic doors storefront in Phnom Penh",
+         "filename": "hero-storefront.jpg"
+        }
+       }
+      },
+      {
+       "_type": "marketing_stats",
+       "_version": 1,
+       "_key": "stats",
+       "headline": "A decade of clean, controlled spaces",
+       "stats": [
+        {
+         "value": "10+",
+         "label": "Years Experience"
+        },
+        {
+         "value": "500+",
+         "label": "Projects Completed"
+        },
+        {
+         "value": "50+",
+         "label": "Product Types"
+        },
+        {
+         "value": "100+",
+         "label": "Satisfied Clients"
+        }
+       ]
+      },
+      {
+       "_type": "crown_products",
+       "_version": 1,
+       "_key": "products",
+       "anchor_id": "products",
+       "eyebrow": "OUR PRODUCTS",
+       "headline": "Complete Cleanroom & Door Systems",
+       "subheadline": "From entrance to interior — everything your controlled environment needs.",
+       "limit": 0
+      },
+      {
+       "_type": "marketing_features",
+       "_version": 1,
+       "_key": "solutions",
+       "anchor_id": "solutions",
+       "eyebrow": "INDUSTRIES",
+       "headline": "Solutions for Every Sector",
+       "subheadline": "Tailored cleanroom and door systems across diverse industries.",
+       "features": [
+        {
+         "icon": "shield",
+         "title": "Pharmaceutical",
+         "description": "GMP-compliant cleanrooms for drug manufacturing, packaging, and quality control laboratories."
+        },
+        {
+         "icon": "heart",
+         "title": "Medical & Hospital",
+         "description": "Operating theaters, ICUs, isolation wards, and sterile corridors with hermetic door systems."
+        },
+        {
+         "icon": "zap",
+         "title": "Electronics",
+         "description": "Semiconductor and PCB manufacturing facilities requiring ultra-low particle environments."
+        },
+        {
+         "icon": "leaf",
+         "title": "Food Industry",
+         "description": "Hygienic processing zones, packaging areas, and cold storage with food-grade panel systems."
+        },
+        {
+         "icon": "gauge",
+         "title": "Laboratories",
+         "description": "Research, biosafety, and testing labs with controlled environments and containment systems."
+        },
+        {
+         "icon": "building",
+         "title": "Commercial Buildings",
+         "description": "Automatic doors and glass for malls, hotels, banks and office lobbies."
+        }
+       ]
+      },
+      {
+       "_type": "marketing_split",
+       "_version": 1,
+       "_key": "about",
+       "anchor_id": "about",
+       "eyebrow": "ABOUT CROWN",
+       "headline": "Engineering Clean Environments Since Day One",
+       "body": "CROWN is a specialized manufacturer and supplier of automatic sensor doors and cleanroom materials. Based in Phnom Penh, Cambodia, we serve pharmaceutical, medical, electronics, and food industries with products that meet international cleanroom standards.\n\nFrom hermetic doors to sandwich panels, air showers to HEPA filtration systems — we deliver integrated solutions that control contamination, maintain pressure differentials, and ensure operational safety.",
+       "points": "ISO Certified\nCustom Fabrication\nProfessional Installation\nAfter-Sales Service",
+       "cta_label": "Contact",
+       "cta_url": "/contact",
+       "image_first": true,
+       "image": {
+        "$media": {
+         "url": "https://cacrown.com/images/projects/about-cityscape.jpg",
+         "alt": "Phnom Penh skyline",
+         "filename": "about-cityscape.jpg"
+        }
+       }
+      },
+      {
+       "_type": "crown_projects",
+       "_version": 1,
+       "_key": "projects",
+       "anchor_id": "projects",
+       "eyebrow": "PROJECTS",
+       "headline": "Projects",
+       "limit": 3
+      },
+      {
+       "_type": "marketing_features",
+       "_version": 1,
+       "_key": "why",
+       "anchor_id": "why",
+       "eyebrow": "WHY CROWN",
+       "headline": "Built on Trust, Engineered to Last",
+       "subheadline": "Every project benefits from our commitment to quality, precision, and long-term partnership.",
+       "features": [
+        {
+         "icon": "building",
+         "title": "Factory Direct",
+         "description": "Factory-direct supply chain — same quality, better pricing, shorter lead time."
+        },
+        {
+         "icon": "check",
+         "title": "Custom Fabrication",
+         "description": "Nearly 100 product specs — custom sizes, thickness, colors, and opening modes on request."
+        },
+        {
+         "icon": "star",
+         "title": "Rich Experience",
+         "description": "Hundreds of projects across pharma, medical, electronics, and food industries."
+        },
+        {
+         "icon": "users",
+         "title": "Worry-Free After-Sales",
+         "description": "Professional engineers for installation, commissioning, maintenance, and spare parts."
+        }
+       ]
+      },
+      {
+       "_type": "crown_news",
+       "_version": 1,
+       "_key": "news",
+       "anchor_id": "news",
+       "eyebrow": "NEWS CENTER",
+       "headline": "Industry Insights & Updates",
+       "subheadline": "Practical knowledge on cleanroom design, doors, and maintenance.",
+       "limit": 3
+      },
+      {
+       "_type": "marketing_cta",
+       "_version": 1,
+       "_key": "cta",
+       "headline": "Have a Project in Mind?",
+       "body": "Tell us about your cleanroom or automatic door requirements — our team will respond within 24 hours.",
+       "primary_cta_label": "Get a Free Quote",
+       "primary_cta_url": "/contact#inquiry"
+      }
+     ]
+    }
+   },
+   {
+    "id": "pages:contact:en",
+    "slug": "contact",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Contact",
+     "content": [
+      {
+       "_type": "marketing_hero",
+       "_version": 1,
+       "_key": "hero",
+       "eyebrow": "GET IN TOUCH",
+       "headline": "Let's Build Your Clean Environment",
+       "subheadline": "Tell us about your project — we'll respond within 24 hours.",
+       "centered": true
+      },
+      {
+       "_type": "marketing_contact",
+       "_version": 1,
+       "_key": "options",
+       "options": [
+        {
+         "icon": "chat",
+         "title": "Telegram",
+         "description": "Fastest way to reach our sales team.",
+         "link_label": "t.me/cacrown",
+         "link_url": "https://t.me/cacrown"
+        },
+        {
+         "icon": "phone",
+         "title": "Phone",
+         "description": "Mon - Sat: 8:00 - 17:00",
+         "link_label": "+855 98 297 686",
+         "link_url": "tel:+85598297686"
+        },
+        {
+         "icon": "email",
+         "title": "Email",
+         "description": "Drawings, specifications and quotations.",
+         "link_label": "winboy8808@gmail.com",
+         "link_url": "mailto:winboy8808@gmail.com"
+        },
+        {
+         "icon": "location",
+         "title": "Address",
+         "description": "C51, Dingfeng Market, Phnom Penh",
+         "link_label": "Open in Google Maps",
+         "link_url": "https://www.google.com/maps/search/?api=1&query=Dingfeng+Market+Phnom+Penh"
+        }
+       ]
+      },
+      {
+       "_type": "crown_inquiry",
+       "_version": 1,
+       "_key": "inquiry",
+       "anchor_id": "inquiry",
+       "headline": "Send an Inquiry",
+       "subheadline": "Share your project details and we'll reply with a proposal."
+      }
+     ]
+    }
+   },
+   {
+    "id": "pages:home:zh",
+    "slug": "home",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "首页",
+     "content": [
+      {
+       "_type": "marketing_hero",
+       "_version": 1,
+       "_key": "hero",
+       "eyebrow": "皇冠智能门 · 洁净室工程",
+       "headline": "智能感应门与洁净室解决方案",
+       "subheadline": "自动门、玻璃工程、洁净门、手术室与洁净空调——金边本地团队一站式供货与安装。",
+       "primary_cta_label": "浏览产品",
+       "primary_cta_url": "/zh/products",
+       "secondary_cta_label": "索取报价",
+       "secondary_cta_url": "/zh/contact",
+       "centered": false,
+       "image": {
+        "$media": {
+         "url": "https://cacrown.com/images/hero-storefront.jpg",
+         "alt": "CROWN automatic doors storefront in Phnom Penh",
+         "filename": "hero-storefront.jpg"
+        }
+       }
+      },
+      {
+       "_type": "marketing_stats",
+       "_version": 1,
+       "_key": "stats",
+       "headline": "十余年洁净工程经验",
+       "stats": [
+        {
+         "value": "10+",
+         "label": "年行业经验"
+        },
+        {
+         "value": "500+",
+         "label": "完成项目"
+        },
+        {
+         "value": "50+",
+         "label": "产品类型"
+        },
+        {
+         "value": "100+",
+         "label": "满意客户"
+        }
+       ]
+      },
+      {
+       "_type": "crown_products",
+       "_version": 1,
+       "_key": "products",
+       "anchor_id": "products",
+       "eyebrow": "产品中心",
+       "headline": "完整洁净室与门系统",
+       "subheadline": "从入口到室内——满足受控环境的全部需求。",
+       "limit": 0
+      },
+      {
+       "_type": "marketing_features",
+       "_version": 1,
+       "_key": "solutions",
+       "anchor_id": "solutions",
+       "eyebrow": "行业方案",
+       "headline": "面向各行业的解决方案",
+       "subheadline": "为不同行业量身定制的洁净室与门系统。",
+       "features": [
+        {
+         "icon": "shield",
+         "title": "制药行业",
+         "description": "符合 GMP 标准的洁净室，用于药品生产、包装及质量控制实验室。"
+        },
+        {
+         "icon": "heart",
+         "title": "医疗与医院",
+         "description": "手术室、ICU、隔离病房及无菌走廊，配备气密门系统。"
+        },
+        {
+         "icon": "zap",
+         "title": "电子行业",
+         "description": "半导体与 PCB 制造车间，要求超低粒子环境。"
+        },
+        {
+         "icon": "leaf",
+         "title": "食品行业",
+         "description": "卫生加工区、包装区与冷库，采用食品级板材系统。"
+        },
+        {
+         "icon": "gauge",
+         "title": "实验室",
+         "description": "科研、生物安全及检测实验室，配受控环境与隔离系统。"
+        },
+        {
+         "icon": "building",
+         "title": "商业建筑",
+         "description": "商场、酒店、银行与写字楼大堂的自动门与玻璃工程。"
+        }
+       ]
+      },
+      {
+       "_type": "marketing_split",
+       "_version": 1,
+       "_key": "about",
+       "anchor_id": "about",
+       "eyebrow": "关于 CROWN",
+       "headline": "从创立起便专注洁净环境工程",
+       "body": "CROWN 是自动感应门与洁净室材料的专业制造商与供应商。总部位于柬埔寨金边，服务制药、医疗、电子、食品等行业，产品符合国际洁净室标准。\n\n从气密门到夹芯板、从风淋室到高效过滤系统——我们提供集成解决方案，控制污染、维持压差、确保运行安全。",
+       "points": "ISO 认证\n定制加工\n专业安装\n售后服务",
+       "cta_label": "联系我们",
+       "cta_url": "/zh/contact",
+       "image_first": true,
+       "image": {
+        "$media": {
+         "url": "https://cacrown.com/images/projects/about-cityscape.jpg",
+         "alt": "Phnom Penh skyline",
+         "filename": "about-cityscape.jpg"
+        }
+       }
+      },
+      {
+       "_type": "crown_projects",
+       "_version": 1,
+       "_key": "projects",
+       "anchor_id": "projects",
+       "eyebrow": "工程案例",
+       "headline": "工程案例",
+       "limit": 3
+      },
+      {
+       "_type": "marketing_features",
+       "_version": 1,
+       "_key": "why",
+       "anchor_id": "why",
+       "eyebrow": "为何选择 CROWN",
+       "headline": "以信任为基，以品质铸久",
+       "subheadline": "每个项目都受益于我们对品质、精准与长期合作的承诺。",
+       "features": [
+        {
+         "icon": "building",
+         "title": "厂家直供",
+         "description": "工厂直营，砍掉冗余供应链，同等质量价格更优、交期更短。"
+        },
+        {
+         "icon": "check",
+         "title": "按需定制",
+         "description": "近百种产品规格，支持定尺、定厚、定制颜色与开启方式。"
+        },
+        {
+         "icon": "star",
+         "title": "丰富经验",
+         "description": "服务制药、医疗、电子、食品等行业，数百个项目交付经验。"
+        },
+        {
+         "icon": "users",
+         "title": "无忧售后",
+         "description": "专业工程师团队提供安装、调试、维护与备件支持。"
+        }
+       ]
+      },
+      {
+       "_type": "crown_news",
+       "_version": 1,
+       "_key": "news",
+       "anchor_id": "news",
+       "eyebrow": "新闻中心",
+       "headline": "行业资讯与动态",
+       "subheadline": "洁净室设计、自动门与维护保养的实用知识。",
+       "limit": 3
+      },
+      {
+       "_type": "marketing_cta",
+       "_version": 1,
+       "_key": "cta",
+       "headline": "有项目需要咨询？",
+       "body": "告诉我们您的洁净室或自动门需求——我们的团队将在 24 小时内回复。",
+       "primary_cta_label": "获取免费报价",
+       "primary_cta_url": "/zh/contact#inquiry"
+      }
+     ]
+    },
+    "translationOf": "pages:home:en"
+   },
+   {
+    "id": "pages:contact:zh",
+    "slug": "contact",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "联系我们",
+     "content": [
+      {
+       "_type": "marketing_hero",
+       "_version": 1,
+       "_key": "hero",
+       "eyebrow": "联系我们",
+       "headline": "共同构建您的洁净环境",
+       "subheadline": "告诉我们您的项目——我们将在 24 小时内回复。",
+       "centered": true
+      },
+      {
+       "_type": "marketing_contact",
+       "_version": 1,
+       "_key": "options",
+       "options": [
+        {
+         "icon": "chat",
+         "title": "Telegram",
+         "description": "联系销售团队最快的方式。",
+         "link_label": "t.me/cacrown",
+         "link_url": "https://t.me/cacrown"
+        },
+        {
+         "icon": "phone",
+         "title": "电话",
+         "description": "周一至周六：8:00 - 17:00",
+         "link_label": "+855 98 297 686",
+         "link_url": "tel:+85598297686"
+        },
+        {
+         "icon": "email",
+         "title": "邮箱",
+         "description": "图纸、规格与报价资料。",
+         "link_label": "winboy8808@gmail.com",
+         "link_url": "mailto:winboy8808@gmail.com"
+        },
+        {
+         "icon": "location",
+         "title": "地址",
+         "description": "金边鼎丰市场 C51",
+         "link_label": "在谷歌地图中打开",
+         "link_url": "https://www.google.com/maps/search/?api=1&query=Dingfeng+Market+Phnom+Penh"
+        }
+       ]
+      },
+      {
+       "_type": "crown_inquiry",
+       "_version": 1,
+       "_key": "inquiry",
+       "anchor_id": "inquiry",
+       "headline": "发送询盘",
+       "subheadline": "留下项目信息，我们会回复方案与报价。"
+      }
+     ]
+    },
+    "translationOf": "pages:contact:en"
+   },
+   {
+    "id": "pages:home:km",
+    "slug": "home",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ទំព័រដើម",
+     "content": [
+      {
+       "_type": "marketing_hero",
+       "_version": 1,
+       "_key": "hero",
+       "eyebrow": "CROWN ទ្វារឆ្លាតវៃ & សម្ភារៈបន្ទប់ស្អាត",
+       "headline": "ទ្វារឆ្លាតវៃ & ដំណោះស្រាយបន្ទប់ស្អាត",
+       "subheadline": "ទ្វារស្វ័យប្រវត្តិ កញ្ចក់ ទ្វារបន្ទប់ស្អាត បន្ទប់វះកាត់ និងម៉ាស៊ីនត្រជាក់បន្ទប់ស្អាត — ផ្គត់ផ្គង់ និងដំឡើងដោយក្រុមតែមួយនៅភ្នំពេញ។",
+       "primary_cta_label": "មើលផលិតផល",
+       "primary_cta_url": "/km/products",
+       "secondary_cta_label": "ស្នើសម្រង់តម្លៃ",
+       "secondary_cta_url": "/km/contact",
+       "centered": false,
+       "image": {
+        "$media": {
+         "url": "https://cacrown.com/images/hero-storefront.jpg",
+         "alt": "CROWN automatic doors storefront in Phnom Penh",
+         "filename": "hero-storefront.jpg"
+        }
+       }
+      },
+      {
+       "_type": "marketing_stats",
+       "_version": 1,
+       "_key": "stats",
+       "headline": "បទពិសោធន៍ជាងមួយទសវត្សរ៍",
+       "stats": [
+        {
+         "value": "10+",
+         "label": "ឆ្នាំបទពិសោធន៍"
+        },
+        {
+         "value": "500+",
+         "label": "គម្រោងរួចរាល់"
+        },
+        {
+         "value": "50+",
+         "label": "ប្រភេទផលិតផល"
+        },
+        {
+         "value": "100+",
+         "label": "អតិថិជនពេញចិត្ត"
+        }
+       ]
+      },
+      {
+       "_type": "crown_products",
+       "_version": 1,
+       "_key": "products",
+       "anchor_id": "products",
+       "eyebrow": "ផលិតផលរបស់យើង",
+       "headline": "ប្រព័ន្ធបន្ទប់ស្អាត និងទ្វារពេញលេញ",
+       "subheadline": "ចាប់ពីទ្វារចូល ដល់ផ្នែកខាងក្នុង — គ្រប់យ៉ាងដែលបរិស្ថានត្រួតពិនិត្យត្រូវការ។",
+       "limit": 0
+      },
+      {
+       "_type": "marketing_features",
+       "_version": 1,
+       "_key": "solutions",
+       "anchor_id": "solutions",
+       "eyebrow": "ឧស្សាហកម្ម",
+       "headline": "ដំណោះស្រាយសម្រាប់គ្រប់វិស័យ",
+       "subheadline": "ប្រព័ន្ធបន្ទប់ស្អាត និងទ្វារតាមវិស័យផ្សេងៗគ្នា។",
+       "features": [
+        {
+         "icon": "shield",
+         "title": "ឱសថ",
+         "description": "បន្ទប់ស្អាតតាមស្តង់ដារ GMP សម្រាប់ការផលិតឱសថ ការវេចខ្ចប់ និងមន្ទីរពិនិត្យគុណភាព។"
+        },
+        {
+         "icon": "heart",
+         "title": "វេជ្ជសាស្ត្រ និងមន្ទីរពេទ្យ",
+         "description": "បន្ទប់វះកាត់ ICU ពេទ្យឈ្មោះដែលមានការរោគបង្ក និងវិថីស្អាត ជាមួយប្រព័ន្ធទ្វារបិទជិត។"
+        },
+        {
+         "icon": "zap",
+         "title": "អេឡិចត្រូនិក",
+         "description": "សហគ្រាសសិកាសែមីកុនដាក់ទ័រ និង PCB ដែលត្រូវការបរិស្ថានភាគល្អិតទាបបំផុត។"
+        },
+        {
+         "icon": "leaf",
+         "title": "ឧស្សាហកម្មអាហារ",
+         "description": "តំបន់ការ៉្ញកម្មសុវត្ថិភាព តំបន់វេចខ្ចប់ និងឃ្លាំងត្រជាក់ ជាមួយប្រព័ន្ធបន្ទះថ្នាក់អាហារ។"
+        },
+        {
+         "icon": "gauge",
+         "title": "មន្ទីរពិសោធន៍",
+         "description": "មន្ទីរស្រាវ៉ា សុវត្ថិភាពជីវៈវិទ្យា និងការធ្វើតេស្ត ជាមួយបរិស្ថានត្រួតពិនិត្យ និងប្រព័ន្ធបិទជិត។"
+        },
+        {
+         "icon": "building",
+         "title": "អគារពាណិជ្ជកម្ម",
+         "description": "ទ្វារស្វ័យប្រវត្តិ និងកញ្ចក់សម្រាប់ផ្សារទំនើប សណ្ឋាគារ ធនាគារ និងការិយាល័យ។"
+        }
+       ]
+      },
+      {
+       "_type": "marketing_split",
+       "_version": 1,
+       "_key": "about",
+       "anchor_id": "about",
+       "eyebrow": "អំពី CROWN",
+       "headline": "វិស្វកម្មបរិស្ថានស្អាតចាប់ពីថ្ងៃដំបូង",
+       "body": "CROWN គឺជាអ្នកផលិត និងអ្នកផ្គត់ផ្គង់ទ្វារឆ្លាតវៃស្វ័យប្រវត្តិ និងសម្ភារៈបន្ទប់ស្អាត។ មានទីតាំងនៅភ្នំពេញ ប្រទេសកម្ពុជ យើងបម្រើឧស្សាហកម្មឱសថ វេជ្ជសាស្ត្រ អេឡិចត្រូនិក និងអាហារូបកម្ម ជាមួយផលិតផលដែលត្រូវនឹងស្តង់ដារបន្ទប់ស្អាតអន្តរជាតិ។\n\nចាប់ពីទ្វារបិទជិត រហូតដល់បន្ទះសងវ៉្ញ ផ្ទះខ្យល់ រហូតដល់ប្រព័ន្ធបំបូន HEPA — យើងផ្តល់ដំណោះស្រាយបង្កប់ដែលត្រួតពិនិត្យការពាលី ថែរក្សាពុះទាន់សម្ពាធ និងធានាសុវត្ថិភាពប្រតិបត្តិការ។",
+       "points": "វិញ្ញាបនប័ត្រ ISO\nការផលិតតាមការកំណត់\nការដំឡើងដែលមានវិជ្ជាជីវៈ\nសេវាក្រោយការលក់",
+       "cta_label": "ទំនាក់ទំនង",
+       "cta_url": "/km/contact",
+       "image_first": true,
+       "image": {
+        "$media": {
+         "url": "https://cacrown.com/images/projects/about-cityscape.jpg",
+         "alt": "Phnom Penh skyline",
+         "filename": "about-cityscape.jpg"
+        }
+       }
+      },
+      {
+       "_type": "crown_projects",
+       "_version": 1,
+       "_key": "projects",
+       "anchor_id": "projects",
+       "eyebrow": "គម្រោង",
+       "headline": "គម្រោង",
+       "limit": 3
+      },
+      {
+       "_type": "marketing_features",
+       "_version": 1,
+       "_key": "why",
+       "anchor_id": "why",
+       "eyebrow": "ហេតុអ្វីជ្រើស CROWN",
+       "headline": "សាងសង់លើទំនុកចិត្ត រចនាសម្រាប់អាយុកាលយូរ",
+       "subheadline": "គម្រោងនីមួយមានផលចំណេញពីការប្តេជ្ញាចិត្តរបស់យើងចំពោះគុណភាព ភាពជាក់ស្តែង និងភាពជួងមិត្តយូរអង្វែង។",
+       "features": [
+        {
+         "icon": "building",
+         "title": "ផ្គត់ផ្គង់ពីរោងចក្រផ្ទាល់",
+         "description": "ផ្គត់ផ្គង់ពីរោងចក្រផ្ទាល់ — គុណភាពដូចគ្នា តម្លៃល្អជាង និងរយៈពេលរង់ចាំខ្លីជាង។"
+        },
+        {
+         "icon": "check",
+         "title": "ការកំណត់តាមតម្រូវការ",
+         "description": "គ្រប់ជិត 100 ប្រភេទផលិតផល — កំណត់ទំហំ កម្រាស់ ពណ៌ និងរបៀបបើកតាមតម្រូវការ។"
+        },
+        {
+         "icon": "star",
+         "title": "បទពិសោធន៍ជ្រៅជ្រី",
+         "description": "រាប់រយគម្រោងក្នុងវិស័យឱសថ វេជ្ជសាស្ត្រ អេឡិចត្រូនិក និងអាហារូបត្ថម្ភ។"
+        },
+        {
+         "icon": "users",
+         "title": "ការគាំទ្រក្រោយការលក់ដោយស្ងប់ស្ងាត់ចិត្ត",
+         "description": "វិស្វករជំនាញសម្រាប់ការដំឡើង ការកំណត់ ការថែរក្សា និងផ្នែកបន្ថែម។"
+        }
+       ]
+      },
+      {
+       "_type": "crown_news",
+       "_version": 1,
+       "_key": "news",
+       "anchor_id": "news",
+       "eyebrow": "មជ្ឈមណ្ឌលព័ត៌មាន",
+       "headline": "ព័ត៌មានឧស្សាហកម្ម និងភាពជឿនលឿន",
+       "subheadline": "ចំណេះដឹងអនុវត្តន៍អំពីការរចនាបន្ទប់ស្អាត ទ្វារស្វ័យប្រវត្តិ និងការថែរក្សា។",
+       "limit": 3
+      },
+      {
+       "_type": "marketing_cta",
+       "_version": 1,
+       "_key": "cta",
+       "headline": "មានគម្រោងក្នុងចិត្តមែនទេ?",
+       "body": "ប្រាប់យើងពីតម្រូវការបន្ទប់ស្អាត ឬទ្វារស្វ័យប្រវត្តិរបស់អ្នក — ក្រុមការងាររបស់យើងនឹងឆ្លើយតបក្នុងរយៈពេល 24 ម៉ោង។",
+       "primary_cta_label": "ស្នើសុំសម្រង់តម្លៃដោយឥតគិតថ្លៃ",
+       "primary_cta_url": "/km/contact#inquiry"
+      }
+     ]
+    },
+    "translationOf": "pages:home:en"
+   },
+   {
+    "id": "pages:contact:km",
+    "slug": "contact",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ទំនាក់ទំនង",
+     "content": [
+      {
+       "_type": "marketing_hero",
+       "_version": 1,
+       "_key": "hero",
+       "eyebrow": "ទាក់ទងយើង",
+       "headline": "សាងសង់បរិស្ថានស្អាតរបស់អ្នករួមគ្នា",
+       "subheadline": "ប្រាប់យើងអំពីគម្រោងរបស់អ្នក — យើងនឹងឆ្លើយតបក្នុងរយៈពេល 24 ម៉ោង។",
+       "centered": true
+      },
+      {
+       "_type": "marketing_contact",
+       "_version": 1,
+       "_key": "options",
+       "options": [
+        {
+         "icon": "chat",
+         "title": "Telegram",
+         "description": "វិធីលឿនបំផុតដើម្បីទាក់ទងក្រុមលក់។",
+         "link_label": "t.me/cacrown",
+         "link_url": "https://t.me/cacrown"
+        },
+        {
+         "icon": "phone",
+         "title": "ទូរស័ព្ទ",
+         "description": "ច័ន្ទ - សៅរ៍: 8:00 - 17:00",
+         "link_label": "+855 98 297 686",
+         "link_url": "tel:+85598297686"
+        },
+        {
+         "icon": "email",
+         "title": "អ៊ីមែល",
+         "description": "ប្លង់ លក្ខណៈបច្ចេកទេស និងសម្រង់តម្លៃ។",
+         "link_label": "winboy8808@gmail.com",
+         "link_url": "mailto:winboy8808@gmail.com"
+        },
+        {
+         "icon": "location",
+         "title": "អាសយដ្ឋាន",
+         "description": "C51, Dingfeng Market, Phnom Penh",
+         "link_label": "បើកក្នុង Google Maps",
+         "link_url": "https://www.google.com/maps/search/?api=1&query=Dingfeng+Market+Phnom+Penh"
+        }
+       ]
+      },
+      {
+       "_type": "crown_inquiry",
+       "_version": 1,
+       "_key": "inquiry",
+       "anchor_id": "inquiry",
+       "headline": "ផ្ញើសំណួរ",
+       "subheadline": "ចែករំលែកព័ត៌មានគម្រោង យើងនឹងឆ្លើយតបជាមួយសំណើ។"
+      }
+     ]
+    },
+    "translationOf": "pages:contact:en"
+   }
+  ],
+  "products": [
+   {
+    "id": "products:sliding-doors:en",
+    "slug": "sliding-doors",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Automatic Sliding Doors",
+     "tag": "Smart Door",
+     "summary": "Sensor-activated sliding doors with smooth operation, ideal for commercial entrances and high-traffic areas.",
+     "intro": "CROWN automatic sliding doors combine radar motion sensing with a brushless DC drive system to deliver smooth, quiet, and dependable access for commercial entrances and high-traffic zones. The tempered glass panels and slim aluminium profile keep the entrance bright and modern while the door operator cycles silently behind the scenes.\n\nEvery unit ships with a full safety package — obstacle detection, automatic reversal, and emergency breakaway — so the door protects people and goods even in busy environments. Opening width, speed, hold-open time, and activation mode (radar, infrared, push-button, or access control) are all configurable at installation.",
+     "specs": [
+      {
+       "label": "Door type",
+       "value": "Single / double sliding, tempered glass"
+      },
+      {
+       "label": "Opening width",
+       "value": "700 – 1500 mm (single) / 1200 – 3000 mm (double), custom"
+      },
+      {
+       "label": "Max leaf weight",
+       "value": "≤ 150 kg per leaf"
+      },
+      {
+       "label": "Opening speed",
+       "value": "150 – 500 mm/s, adjustable"
+      },
+      {
+       "label": "Closing speed",
+       "value": "100 – 450 mm/s, adjustable"
+      },
+      {
+       "label": "Motor",
+       "value": "24V DC brushless, 100 W"
+      },
+      {
+       "label": "Power supply",
+       "value": "AC 90 – 240 V, 50/60 Hz"
+      },
+      {
+       "label": "Hold-open time",
+       "value": "0 – 60 s, adjustable"
+      },
+      {
+       "label": "Activation",
+       "value": "Radar motion / infrared / push button / access control"
+      },
+      {
+       "label": "Safety",
+       "value": "Anti-pinch sensor, obstacle auto-reverse, emergency breakaway"
+      },
+      {
+       "label": "Service life",
+       "value": "≥ 2,000,000 cycles"
+      }
+     ],
+     "features": "Radar motion sensor activation\nBrushless DC motor, silent operation\nTempered safety glass, slim aluminium frame\nEmergency breakaway for quick exit\nObstacle detection with auto reversal\nConfigurable speed, width and hold-open time",
+     "applications": "Shopping malls & retail storefronts\nHotels, banks & office lobbies\nHospitals & clinic entrances\nAirports, stations & public buildings\nShowrooms & commercial complexes",
+     "sort_order": 10,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/glass-auto-door.jpg",
+       "alt": "Automatic Sliding Doors",
+       "filename": "glass-auto-door.jpg"
+      }
+     }
+    }
+   },
+   {
+    "id": "products:sliding-doors:zh",
+    "slug": "sliding-doors",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "自动感应玻璃门",
+     "tag": "智能门",
+     "summary": "感应式平移门，运行平稳，适用于商业入口及高人流区域。",
+     "intro": "CROWN 自动感应玻璃门将微波雷达感应与无刷直流驱动系统相结合，为商业入口和高人流量区域提供平稳、安静、可靠的通行体验。钢化玻璃门体搭配细窄铝合金型材，保持入口明亮现代，而门机在背后静音运行。\n\n每一套产品都标配完整的安全配置——障碍物检测、自动反弹和紧急推开功能——即使在繁忙环境中也能保护人员与物品安全。开门宽度、速度、保持时间及感应方式（雷达、红外、按钮或门禁）均可在安装时灵活配置。",
+     "specs": [
+      {
+       "label": "门型",
+       "value": "单开 / 双开平移，钢化玻璃"
+      },
+      {
+       "label": "开门宽度",
+       "value": "单开 700–1500mm / 双开 1200–3000mm，可定制"
+      },
+      {
+       "label": "最大门扇承重",
+       "value": "单扇 ≤ 150kg"
+      },
+      {
+       "label": "开门速度",
+       "value": "150–500 mm/s，可调"
+      },
+      {
+       "label": "关门速度",
+       "value": "100–450 mm/s，可调"
+      },
+      {
+       "label": "电机",
+       "value": "24V 无刷直流电机，100W"
+      },
+      {
+       "label": "电源",
+       "value": "AC 90–240V，50/60Hz"
+      },
+      {
+       "label": "保持开启时间",
+       "value": "0–60 秒，可调"
+      },
+      {
+       "label": "触发方式",
+       "value": "微波雷达 / 红外感应 / 按钮 / 门禁系统"
+      },
+      {
+       "label": "安全功能",
+       "value": "防夹感应、遇阻自动反弹、紧急推开"
+      },
+      {
+       "label": "使用寿命",
+       "value": "≥ 200 万次"
+      }
+     ],
+     "features": "微波雷达感应自动开启\n无刷直流电机，运行静音\n钢化安全玻璃 + 细窄铝型材\n紧急推开功能，快速逃生\n障碍物检测自动反弹\n速度、宽度、保持时间灵活可调",
+     "applications": "商场及零售店铺入口\n酒店、银行、写字楼大堂\n医院及诊所入口\n机场、车站及公共建筑\n展厅及商业综合体",
+     "sort_order": 10,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/glass-auto-door.jpg",
+       "alt": "Automatic Sliding Doors",
+       "filename": "glass-auto-door.jpg"
+      }
+     }
+    },
+    "translationOf": "products:sliding-doors:en"
+   },
+   {
+    "id": "products:sliding-doors:km",
+    "slug": "sliding-doors",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ទ្វាររអិលស្វ័យប្រវត្តិ",
+     "tag": "ទ្វារឆ្លាតវៃ",
+     "summary": "ទ្វារស្លាយឆ្លើយតបស្វ័យប្រវត្តិ ប្រតិបត្តិការរលូន សមរមូយសម្រាប់ទ្វារចូលពាណិជ្ជកម្ម និងតំបន់ចរាចរខ្ពស់។",
+     "intro": "ទ្វាររអិលស្វ័យប្រវត្តិ CROWN រួមបញ្ចូលសេនស័ររ៉ាដា និងប្រព័ន្ធម៉ូទ័រ DC គ្មានជក់ ដើម្បីផ្តល់ការបើកច្រកចូលរលូន ស្ងាត់ និងអាចទុកចិត្តបានសម្រាប់ច្រកចូលពាណិជ្ជកម្ម និងតំបន់ចរាចរខ្ពស់។ បន្ទះកញ្ចក់រឹង និងស៊ុមអាលុយមីញ៉ូមស្តើង រក្សាច្រកចូលឱ្យភ្លឺស្វាង និងទំនើប។\n\nរាល់គ្រឿងត្រូវបានបំពាក់ជាមួយប្រព័ន្ធសុវត្ថិភាពពេញលេញ — ការរកឃើញឧបសគ្គ ការបើកត្រឡប់ដោយស្វ័យប្រវត្តិ និងការរុញបើកបន្ទាន់។ ទទឹងបើក ល្បឿន និងរបៀបដំណើរការ (រ៉ាដា អ៊ីនហ្វ្រារ៉េដ ប៊ូតុង ឬប្រព័ន្ធគ្រប់គ្រងការចូល) អាចកំណត់បានពេលដំឡើង។",
+     "specs": [
+      {
+       "label": "ប្រភេទទ្វារ",
+       "value": "រអិលតែមួយ / ពីរ កញ្ចក់រឹង"
+      },
+      {
+       "label": "ទទឹងបើក",
+       "value": "700–1500mm (តែមួយ) / 1200–3000mm (ពីរ) អាចកំណត់បាន"
+      },
+      {
+       "label": "ទម្ងន់ស្លឹកទ្វារអតិបរមា",
+       "value": "≤ 150 គីឡូក្រាម ក្នុងមួយស្លឹក"
+      },
+      {
+       "label": "ល្បឿនបើក",
+       "value": "150–500 mm/s អាចលៃតម្រូវបាន"
+      },
+      {
+       "label": "ល្បឿនបិទ",
+       "value": "100–450 mm/s អាចលៃតម្រូវបាន"
+      },
+      {
+       "label": "ម៉ូទ័រ",
+       "value": "24V DC គ្មានជក់ 100W"
+      },
+      {
+       "label": "ការផ្គត់ផ្គង់ថាមពល",
+       "value": "AC 90–240V 50/60Hz"
+      },
+      {
+       "label": "រយៈពេលបើកទុក",
+       "value": "0–60 វិនាទី អាចលៃតម្រូវបាន"
+      },
+      {
+       "label": "វិធីបើក",
+       "value": "រ៉ាដា / អ៊ីនហ្វ្រារ៉េដ / ប៊ូតុង / ប្រព័ន្ធគ្រប់គ្រងចូល"
+      },
+      {
+       "label": "សុវត្ថិភាព",
+       "value": "សេនស័រប្រឆាំងការកាច់ បើកត្រឡប់ដោយស្វ័យប្រវត្តិ បើកបន្ទាន់"
+      },
+      {
+       "label": "អាយុកាលប្រើប្រាស់",
+       "value": "≥ 2,000,000 ដង"
+      }
+     ],
+     "features": "បើកដោយសេនស័ររ៉ាដា\nម៉ូទ័រ DC គ្មានជក់ ដំណើរការស្ងាត់\nកញ្ចក់រឹងសុវត្ថិភាព + ស៊ុមអាលុយមីញ៉ូម\nបើកបន្ទាន់សម្រាប់ច្រកចេញរហ័ស\nរកឃើញឧបសគ្គ និងបើកត្រឡប់ដោយស្វ័យប្រវត្តិ\nអាចកំណត់ល្បឿន ទទឹង និងពេលបើកទុកបាន",
+     "applications": "ផ្សារទំនើប និងហាងលក់ទំនិញ\nសណ្ឋាគារ ធនាគារ និងឡប់ប៊ីការិយាល័យ\nច្រកចូលមន្ទីរពេទ្យ និងគ្លីនិក\nអាកាសយានដ្ឋាន ស្ថានីយ៍ និងអគារសាធារណៈ\nសាលតាំងពិព័រណ៍ និងមជ្ឈមណ្ឌលពាណិជ្ជកម្ម",
+     "sort_order": 10,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/glass-auto-door.jpg",
+       "alt": "Automatic Sliding Doors",
+       "filename": "glass-auto-door.jpg"
+      }
+     }
+    },
+    "translationOf": "products:sliding-doors:en"
+   },
+   {
+    "id": "products:hermetic-doors:en",
+    "slug": "hermetic-doors",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Hermetic Automatic Doors",
+     "tag": "Cleanroom",
+     "summary": "Airtight sealed doors for operating rooms, cleanrooms, and isolation wards with zero particle leakage.",
+     "intro": "Hermetic automatic doors are engineered for operating rooms, cleanrooms, and isolation wards where air-tightness and particle control are critical. The door leaf presses down onto a full-perimeter EPDM gasket when closing, maintaining the room's positive or negative pressure and blocking dust, odour, sound, and cross-contamination.\n\nThe 24V brushless drive opens quietly and smoothly, while a flush double-glazed observation window keeps the panel easy to clean and inspect. Control options include motion sensor, foot switch, push button, elbow switch, or card / fingerprint access — all configurable to your hospital or GMP facility workflow.",
+     "specs": [
+      {
+       "label": "Door type",
+       "value": "Single / double hermetic sliding"
+      },
+      {
+       "label": "Sealing system",
+       "value": "Full-perimeter EPDM gasket, drop-and-press sealing (10–15 mm)"
+      },
+      {
+       "label": "Leaf material",
+       "value": "1.0 mm 304 stainless steel / powder-coated galvanized steel"
+      },
+      {
+       "label": "Leaf thickness",
+       "value": "40 – 50 mm, honeycomb core"
+      },
+      {
+       "label": "Observation window",
+       "value": "Flush double tempered glass, optional"
+      },
+      {
+       "label": "Opening speed",
+       "value": "150 – 500 mm/s, adjustable"
+      },
+      {
+       "label": "Motor",
+       "value": "24V DC brushless, low noise"
+      },
+      {
+       "label": "Power supply",
+       "value": "AC 220 V, 50/60 Hz"
+      },
+      {
+       "label": "Activation",
+       "value": "Motion sensor / foot switch / elbow switch / push button / card"
+      },
+      {
+       "label": "Application rating",
+       "value": "Operating rooms, ICU, isolation wards, ISO 5 – 8 cleanrooms"
+      }
+     ],
+     "features": "Airtight EPDM sealing with drop-and-press mechanism\nMaintains positive / negative room pressure\nFlush double-glazed observation window, easy to clean\nHands-free activation reduces cross-contamination\nSilent 24V brushless drive for patient comfort\nOptional anti-bacterial surface coating",
+     "applications": "Operating theatres (OR)\nIntensive care units (ICU) & isolation wards\nPharmaceutical & GMP production rooms\nSterile corridors & changing rooms\nLaboratories with pressure differential control",
+     "sort_order": 20,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/blue-cleanroom-door.jpg",
+       "alt": "Hermetic Automatic Doors",
+       "filename": "blue-cleanroom-door.jpg"
+      }
+     }
+    }
+   },
+   {
+    "id": "products:hermetic-doors:zh",
+    "slug": "hermetic-doors",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "气密洁净自动门",
+     "tag": "洁净室",
+     "summary": "密封门，零粒子泄漏，适用于手术室、洁净室及隔离病房。",
+     "intro": "气密洁净自动门专为手术室、洁净室和隔离病房设计，气密性与颗粒物控制是核心要求。关门时门扇整体下压至四边 EPDM 密封胶条，维持房间正压或负压，有效阻隔粉尘、气味、噪音和交叉污染。\n\n24V 无刷电机驱动，开闭平稳安静；平齐式双层钢化观察窗易于清洁和观察。控制方式可选感应、脚踏、按钮、肘触开关或刷卡/指纹门禁，完全适配医院或 GMP 洁净设施的工作流程。",
+     "specs": [
+      {
+       "label": "门型",
+       "value": "单开 / 双开气密平移门"
+      },
+      {
+       "label": "密封系统",
+       "value": "四边 EPDM 密封条，下压式密封（10–15mm）"
+      },
+      {
+       "label": "门扇材质",
+       "value": "1.0mm 304 不锈钢 / 镀锌钢板喷塑"
+      },
+      {
+       "label": "门扇厚度",
+       "value": "40–50mm，蜂窝填充"
+      },
+      {
+       "label": "观察窗",
+       "value": "平齐双层钢化玻璃（选配）"
+      },
+      {
+       "label": "开门速度",
+       "value": "150–500 mm/s，可调"
+      },
+      {
+       "label": "电机",
+       "value": "24V 无刷直流电机，低噪音"
+      },
+      {
+       "label": "电源",
+       "value": "AC 220V，50/60Hz"
+      },
+      {
+       "label": "触发方式",
+       "value": "感应 / 脚踏 / 肘触 / 按钮 / 刷卡"
+      },
+      {
+       "label": "适用等级",
+       "value": "手术室、ICU、隔离病房、ISO 5–8 洁净室"
+      }
+     ],
+     "features": "四边 EPDM 密封 + 下压式气密机构\n维持房间正压 / 负压\n平齐双层玻璃观察窗，易于清洁\n无接触开启，减少交叉感染\n24V 无刷静音驱动，患者舒适\n可选抗菌表面涂层",
+     "applications": "医院手术室\n重症监护室（ICU）与隔离病房\n制药及 GMP 生产车间\n无菌走廊与更衣间\n有压差控制要求的实验室",
+     "sort_order": 20,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/blue-cleanroom-door.jpg",
+       "alt": "Hermetic Automatic Doors",
+       "filename": "blue-cleanroom-door.jpg"
+      }
+     }
+    },
+    "translationOf": "products:hermetic-doors:en"
+   },
+   {
+    "id": "products:hermetic-doors:km",
+    "slug": "hermetic-doors",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ទ្វារបិទជិតស្វ័យប្រវត្តិ",
+     "tag": "បន្ទប់ស្អាត",
+     "summary": "ទ្វារបិទស្វិតសម្រាប់បន្ទប់វះកាត់ បន្ទប់ស្អាត និងពេទ្យឈ្មោះដែលមានការរោគបង្ក គ្មានការលាយប៉ាត់ចម្លងឡើយ។",
+     "intro": "ទ្វារបិទជិតស្វ័យប្រវត្តិ ត្រូវបានរចនាសម្រាប់បន្ទប់វះកាត់ បន្ទប់ស្អាត និងបន្ទប់ដាច់ដោយឡែក ដែលការបិទជិតខ្យល់ និងការគ្រប់គ្រងភាគល្អិតជារឿងសំខាន់។ នៅពេលបិទ ស្លឹកទ្វារសង្កត់ចុះលើខ្សែកៅស៊ូ EPDM ជុំវិញបរិវេណ រក្សាសម្ពាធវិជ្ជមាន ឬអវិជ្ជមាននៃបន្ទប់ និងការពារធូលី ក្លិន សំឡេង និងការចម្លងរោគឆ្លង។\n\nម៉ូទ័រ DC 24V បើកបិទរលូន និងស្ងាត់ ជាមួយបង្អួចមើលកញ្ចក់រឹងពីរជាន់ ស្រួលសម្អាត និងសង្កេត។ ការគ្រប់គ្រងអាចជ្រើសរើសបាន៖ សេនស័រ ឈ្នាន់ជើង ប៊ូតុង កែងដៃ ឬប្រព័ន្ធគ្រប់គ្រងចូល។",
+     "specs": [
+      {
+       "label": "ប្រភេទទ្វារ",
+       "value": "រអិលបិទជិតតែមួយ / ពីរ"
+      },
+      {
+       "label": "ប្រព័ន្ធបិទជិត",
+       "value": "ខ្សែកៅស៊ូ EPDM ជុំវិញ សង្កត់ចុះ 10–15mm"
+      },
+      {
+       "label": "សម្ភារៈស្លឹកទ្វារ",
+       "value": "ដែកអ៊ីណុក 304 1.0mm / ដែកស័ង្កសីលាបម្សៅ"
+      },
+      {
+       "label": "កម្រាស់ស្លឹកទ្វារ",
+       "value": "40–50mm ស្នូលសំបុកឃ្មុំ"
+      },
+      {
+       "label": "បង្អួចមើល",
+       "value": "កញ្ចក់រឹងពីរជាន់ តម្រៀបស្មើ (ស្រេចចិត្ត)"
+      },
+      {
+       "label": "ល្បឿនបើក",
+       "value": "150–500 mm/s អាចលៃតម្រូវបាន"
+      },
+      {
+       "label": "ម៉ូទ័រ",
+       "value": "24V DC គ្មានជក់ សំឡេងទាប"
+      },
+      {
+       "label": "ថាមពល",
+       "value": "AC 220V 50/60Hz"
+      },
+      {
+       "label": "វិធីបើក",
+       "value": "សេនស័រ / ឈ្នាន់ជើង / កែងដៃ / ប៊ូតុង / កាត"
+      },
+      {
+       "label": "កម្រិតប្រើប្រាស់",
+       "value": "បន្ទប់វះកាត់ ICU បន្ទប់ដាច់ឡែក បន្ទប់ស្អាត ISO 5–8"
+      }
+     ],
+     "features": "ខ្សែកៅស៊ូ EPDM បិទជិតគ្រប់ជ្រុង\nរក្សាសម្ពាធវិជ្ជមាន / អវិជ្ជមាន\nបង្អួចមើលកញ្ចក់ពីរជាន់ តម្រៀបស្មើ\nបើកដោយមិនប៉ះ កាត់បន្ថយការចម្លងរោគ\nម៉ូទ័រ DC 24V ស្ងាត់\nស្រោបផ្ទៃប្រឆាំងបាក់តេរី (ស្រេចចិត្ត)",
+     "applications": "បន្ទប់វះកាត់\nICU និងបន្ទប់ដាច់ដោយឡែក\nបន្ទប់ផលិតកម្មឱសថ GMP\nច្រករបៀងគ្មានមេរោគ និងបន្ទប់ប្តូរសម្លៀកបំពាក់\nមន្ទីរពិសោធន៍ដែលមានការគ្រប់គ្រងសម្ពាធ",
+     "sort_order": 20,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/blue-cleanroom-door.jpg",
+       "alt": "Hermetic Automatic Doors",
+       "filename": "blue-cleanroom-door.jpg"
+      }
+     }
+    },
+    "translationOf": "products:hermetic-doors:en"
+   },
+   {
+    "id": "products:operating-rooms:en",
+    "slug": "operating-rooms",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Modular Operating Rooms",
+     "tag": "Medical",
+     "summary": "Turnkey modular operating theatres — hermetic doors, wall panels, laminar airflow ceiling and HVAC delivered as one system.",
+     "intro": "CROWN designs and builds modular operating rooms for hospitals and clinics. We bring together the parts an operating theatre depends on — hermetic sliding doors, seamless cleanroom wall and ceiling panels, a laminar airflow supply ceiling over the operating table, and a dedicated purification air-conditioning system — and install them as one coordinated project.\n\nPressure, temperature, humidity and air-change rates are planned around the room's grade and the hospital's workflow, so the finished theatre is easy to clean, easy to validate and ready for daily surgical use.",
+     "specs": [],
+     "features": "Hermetic sliding doors with hands-free activation\nSeamless wall and ceiling panels with radius corners\nLaminar airflow supply ceiling over the operating table\nDedicated purification air-conditioning\nPressure, temperature and humidity control\nDesign, installation and commissioning by one team",
+     "applications": "Hospital operating theatres\nDay-surgery and specialist clinics\nICU and isolation wards\nSterile supply departments",
+     "sort_order": 30
+    }
+   },
+   {
+    "id": "products:operating-rooms:zh",
+    "slug": "operating-rooms",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "洁净手术室系统",
+     "tag": "医疗",
+     "summary": "一站式模块化洁净手术室——气密门、墙板、层流送风吊顶与净化空调整体交付。",
+     "intro": "CROWN 为医院和诊所设计建造模块化洁净手术室。我们把手术室所需的关键部分——气密平移门、无缝洁净墙板与吊顶、手术台上方的层流送风天花，以及独立的净化空调系统——作为一个整体项目统一设计、统一安装。\n\n压差、温湿度和换气次数均按手术室等级与医院流程进行规划，交付后的手术室易清洁、易验证，可直接投入日常手术使用。",
+     "specs": [],
+     "features": "免手触气密平移门\n无缝墙板与吊顶，圆弧转角\n手术台上方层流送风天花\n独立净化空调系统\n压差、温度、湿度控制\n设计、安装、调试一个团队完成",
+     "applications": "医院手术室\n日间手术中心与专科诊所\nICU 与隔离病房\n消毒供应中心",
+     "sort_order": 30
+    },
+    "translationOf": "products:operating-rooms:en"
+   },
+   {
+    "id": "products:operating-rooms:km",
+    "slug": "operating-rooms",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ប្រព័ន្ធបន្ទប់វះកាត់ស្អាត",
+     "tag": "វេជ្ជសាស្ត្រ",
+     "summary": "បន្ទប់វះកាត់ម៉ូឌុលពេញលេញ — ទ្វារបិទជិត បន្ទះជញ្ជាំង ពិដានលំហូរខ្យល់ និងប្រព័ន្ធខ្យល់ ផ្គត់ផ្គង់ជាប្រព័ន្ធតែមួយ។",
+     "intro": "CROWN រចនា និងសាងសង់បន្ទប់វះកាត់ម៉ូឌុលសម្រាប់មន្ទីរពេទ្យ និងគ្លីនិក។ យើងរួមបញ្ចូលផ្នែកសំខាន់ៗ — ទ្វាររអិលបិទជិត បន្ទះជញ្ជាំង និងពិដានគ្មានថ្នេរ ពិដានផ្គត់ផ្គង់ខ្យល់លំហូរស្មើពីលើតុវះកាត់ និងប្រព័ន្ធម៉ាស៊ីនត្រជាក់សម្អាតខ្យល់ — ហើយដំឡើងជាគម្រោងតែមួយ។\n\nសម្ពាធ សីតុណ្ហភាព សំណើម និងអត្រាផ្លាស់ប្តូរខ្យល់ ត្រូវបានរៀបចំតាមកម្រិតបន្ទប់ និងដំណើរការការងាររបស់មន្ទីរពេទ្យ ដើម្បីឱ្យងាយសម្អាត និងរួចរាល់សម្រាប់ការប្រើប្រាស់។",
+     "specs": [],
+     "features": "ទ្វាររអិលបិទជិត បើកដោយមិនប៉ះ\nបន្ទះជញ្ជាំង និងពិដានគ្មានថ្នេរ ជ្រុងមូល\nពិដានលំហូរខ្យល់ស្មើពីលើតុវះកាត់\nប្រព័ន្ធម៉ាស៊ីនត្រជាក់សម្អាតខ្យល់ដាច់ដោយឡែក\nការគ្រប់គ្រងសម្ពាធ សីតុណ្ហភាព និងសំណើម\nរចនា ដំឡើង និងសាកល្បងដោយក្រុមតែមួយ",
+     "applications": "បន្ទប់វះកាត់មន្ទីរពេទ្យ\nគ្លីនិកវះកាត់ និងគ្លីនិកឯកទេស\nICU និងបន្ទប់ដាច់ដោយឡែក\nផ្នែកផ្គត់ផ្គង់សម្ភារៈគ្មានមេរោគ",
+     "sort_order": 30
+    },
+    "translationOf": "products:operating-rooms:en"
+   },
+   {
+    "id": "products:cleanroom-hvac:en",
+    "slug": "cleanroom-hvac",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Cleanroom HVAC Systems",
+     "tag": "HVAC",
+     "summary": "Purification air-conditioning that holds cleanliness class, pressure, temperature and humidity for cleanrooms and operating rooms.",
+     "intro": "A cleanroom is only as good as its air. CROWN supplies and installs purification air-conditioning systems — air handling units with multi-stage filtration, ductwork, terminal HEPA supply outlets and controls — sized for the cleanliness class and heat load of each room.\n\nWe plan air-change rates and pressure cascades between rooms, then commission the system so temperature, humidity and pressure stay inside your specification.",
+     "specs": [],
+     "features": "Air handling units with multi-stage filtration\nTerminal HEPA supply outlets\nRoom pressure cascade design\nTemperature and humidity control\nEnergy-saving fan and control options\nTesting and commissioning on site",
+     "applications": "Operating rooms and ICUs\nPharmaceutical GMP workshops\nElectronics cleanrooms\nFood processing clean zones\nLaboratories",
+     "sort_order": 40
+    }
+   },
+   {
+    "id": "products:cleanroom-hvac:zh",
+    "slug": "cleanroom-hvac",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "洁净空调系统",
+     "tag": "空调",
+     "summary": "为洁净室和手术室维持洁净等级、压差、温度与湿度的净化空调系统。",
+     "intro": "洁净室的品质取决于空气。CROWN 提供并安装净化空调系统——含多级过滤的组合式空调机组、风管、末端高效送风口及控制系统——按每个房间的洁净等级和热负荷进行选型。\n\n我们规划换气次数与房间之间的压差梯度，并完成系统调试，确保温度、湿度和压差稳定在您的要求范围内。",
+     "specs": [],
+     "features": "多级过滤组合式空调机组\n末端高效送风口\n房间压差梯度设计\n温湿度控制\n节能风机与控制方案\n现场检测与调试",
+     "applications": "手术室与 ICU\n制药 GMP 车间\n电子洁净车间\n食品加工洁净区\n实验室",
+     "sort_order": 40
+    },
+    "translationOf": "products:cleanroom-hvac:en"
+   },
+   {
+    "id": "products:cleanroom-hvac:km",
+    "slug": "cleanroom-hvac",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ប្រព័ន្ធម៉ាស៊ីនត្រជាក់បន្ទប់ស្អាត",
+     "tag": "ម៉ាស៊ីនត្រជាក់",
+     "summary": "ប្រព័ន្ធម៉ាស៊ីនត្រជាក់សម្អាតខ្យល់ ដែលរក្សាកម្រិតស្អាត សម្ពាធ សីតុណ្ហភាព និងសំណើម សម្រាប់បន្ទប់ស្អាត និងបន្ទប់វះកាត់។",
+     "intro": "គុណភាពបន្ទប់ស្អាតអាស្រ័យលើខ្យល់។ CROWN ផ្គត់ផ្គង់ និងដំឡើងប្រព័ន្ធម៉ាស៊ីនត្រជាក់សម្អាតខ្យល់ — ម៉ាស៊ីនដោះស្រាយខ្យល់ដែលមានតម្រងច្រើនជាន់ បំពង់ខ្យល់ ច្រកផ្គត់ផ្គង់ HEPA និងប្រព័ន្ធគ្រប់គ្រង — តាមកម្រិតស្អាត និងបន្ទុកកំដៅនៃបន្ទប់នីមួយៗ។\n\nយើងរៀបចំអត្រាផ្លាស់ប្តូរខ្យល់ និងកម្រិតសម្ពាធរវាងបន្ទប់ ហើយសាកល្បងប្រព័ន្ធ ដើម្បីរក្សាសីតុណ្ហភាព សំណើម និងសម្ពាធតាមតម្រូវការរបស់អ្នក។",
+     "specs": [],
+     "features": "ម៉ាស៊ីនដោះស្រាយខ្យល់ តម្រងច្រើនជាន់\nច្រកផ្គត់ផ្គង់ខ្យល់ HEPA\nការរចនាកម្រិតសម្ពាធបន្ទប់\nការគ្រប់គ្រងសីតុណ្ហភាព និងសំណើម\nជម្រើសកង្ហារ និងការគ្រប់គ្រងសន្សំថាមពល\nការធ្វើតេស្ត និងសាកល្បងនៅការដ្ឋាន",
+     "applications": "បន្ទប់វះកាត់ និង ICU\nរោងចក្រឱសថ GMP\nបន្ទប់ស្អាតអេឡិចត្រូនិក\nតំបន់ស្អាតកែច្នៃអាហារ\nមន្ទីរពិសោធន៍",
+     "sort_order": 40
+    },
+    "translationOf": "products:cleanroom-hvac:en"
+   },
+   {
+    "id": "products:sandwich-panels:en",
+    "slug": "sandwich-panels",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Cleanroom Sandwich Panels",
+     "tag": "Material",
+     "summary": "Modular wall and ceiling panels with smooth surfaces, chemical resistance, and thermal insulation.",
+     "intro": "CROWN cleanroom sandwich panels form the walls, ceilings, and partitions of controlled environments. A smooth metal facing over a rigid core — PU, rock wool, EPS, or aluminium honeycomb — delivers flat, seamless, chemical-resistant surfaces that are easy to validate, clean, and keep dust-free.\n\nPanels interlock with a tongue-and-groove joint and silicone sealant, creating an airtight envelope with radius corners (R ≥ 30 mm) that eliminates hard-to-clean crevices. Thickness, facing, core, colour, and anti-static / anti-bacterial finishes are all customisable to match ISO 14644 cleanroom classes and local fire codes.",
+     "specs": [
+      {
+       "label": "Panel thickness",
+       "value": "50 / 75 / 100 / 150 mm (custom)"
+      },
+      {
+       "label": "Effective width",
+       "value": "980 / 1150 / 1180 mm"
+      },
+      {
+       "label": "Facing",
+       "value": "0.4 – 0.8 mm colour-coated steel / stainless steel"
+      },
+      {
+       "label": "Core options",
+       "value": "PU foam / Rockwool / EPS / Aluminium honeycomb"
+      },
+      {
+       "label": "Fire rating",
+       "value": "Class A (rockwool) / Class B1 (PU core)"
+      },
+      {
+       "label": "Surface finish",
+       "value": "Anti-static PVDF / anti-bacterial powder / SMP coating"
+      },
+      {
+       "label": "Joint system",
+       "value": "Tongue-and-groove with silicone sealant"
+      },
+      {
+       "label": "Radius corners",
+       "value": "R ≥ 30 mm, anti-dust design"
+      },
+      {
+       "label": "Bending capacity",
+       "value": "≥ 1.5 kN/m² (wall panels)"
+      },
+      {
+       "label": "Cleanliness class",
+       "value": "Compatible with ISO 14644 Class 5 – 8 rooms"
+      }
+     ],
+     "features": "Smooth seamless surface, easy to validate\nPU / rockwool / EPS / honeycomb core options\nClass A fire-rated options available\nAnti-static & anti-bacterial finishes\nQuick modular installation, reconfigurable\nRadius corners eliminate dust traps",
+     "applications": "Pharmaceutical & biotech production rooms\nOperating theatres & hospital wards\nElectronics & semiconductor cleanrooms\nFood processing & packaging zones\nLaboratory & research facilities\nCold rooms & temperature-controlled areas",
+     "sort_order": 50,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/cleanroom-sandwich-panels.jpg",
+       "alt": "Cleanroom Sandwich Panels",
+       "filename": "cleanroom-sandwich-panels.jpg"
+      }
+     }
+    }
+   },
+   {
+    "id": "products:sandwich-panels:zh",
+    "slug": "sandwich-panels",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "洁净室夹芯板",
+     "tag": "材料",
+     "summary": "模块化墙面与吊顶板，表面光滑、耐化学腐蚀、保温隔热。",
+     "intro": "CROWN 洁净室夹芯板构成受控环境的墙体、吊顶与隔断。金属饰面层包裹高强度芯材——聚氨酯、岩棉、EPS 或铝蜂窝——形成平整无缝、耐化学腐蚀的表面，易于验证、清洁且无尘。\n\n板材采用企口拼接 + 硅胶密封，配合圆弧转角（R≥30mm）消除难以清洁的死角，形成气密围护。厚度、面材、芯材、颜色及防静电/抗菌表面均可按 ISO 14644 洁净等级和当地消防规范定制。",
+     "specs": [
+      {
+       "label": "板材厚度",
+       "value": "50 / 75 / 100 / 150mm（可定制）"
+      },
+      {
+       "label": "有效宽度",
+       "value": "980 / 1150 / 1180mm"
+      },
+      {
+       "label": "面材",
+       "value": "0.4–0.8mm 彩涂钢板 / 不锈钢"
+      },
+      {
+       "label": "芯材选项",
+       "value": "聚氨酯 / 岩棉 / EPS / 铝蜂窝"
+      },
+      {
+       "label": "防火等级",
+       "value": "岩棉芯 A 级 / PU 芯 B1 级"
+      },
+      {
+       "label": "表面处理",
+       "value": "防静电 PVDF / 抗菌粉末喷涂 / SMP 涂层"
+      },
+      {
+       "label": "拼接方式",
+       "value": "企口拼接 + 硅胶密封"
+      },
+      {
+       "label": "圆弧转角",
+       "value": "R≥30mm，防积尘设计"
+      },
+      {
+       "label": "抗弯承载力",
+       "value": "≥1.5 kN/m²（墙板）"
+      },
+      {
+       "label": "洁净等级",
+       "value": "适配 ISO 14644 5–8 级洁净室"
+      }
+     ],
+     "features": "表面平整无缝，易于验证\nPU / 岩棉 / EPS / 蜂窝芯材可选\n可选 A 级防火\n防静电、抗菌表面处理\n模块化快速安装，可灵活改造\n圆弧转角消除积尘死角",
+     "applications": "制药及生物科技生产车间\n手术室与医院病房\n电子、半导体洁净室\n食品加工与包装车间\n实验室与科研设施\n冷库及温控区域",
+     "sort_order": 50,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/cleanroom-sandwich-panels.jpg",
+       "alt": "Cleanroom Sandwich Panels",
+       "filename": "cleanroom-sandwich-panels.jpg"
+      }
+     }
+    },
+    "translationOf": "products:sandwich-panels:en"
+   },
+   {
+    "id": "products:sandwich-panels:km",
+    "slug": "sandwich-panels",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "បន្ទះសាំងវិចបន្ទប់ស្អាត",
+     "tag": "សម្ភារៈ",
+     "summary": "បន្ទះជញ្ជាំង និងពដែញម៉ូកាល់ ផ្ទៃរលូន ទប់ទល់គីមី និងការធ្វើអ៊ីសូឡងកម្មកំដៅ។",
+     "intro": "បន្ទះសាំងវិចរបស់ CROWN បង្កើតជញ្ជាំង ពិដាន និងក្បាលជញ្ជាំងនៃបរិស្ថានគ្រប់គ្រង។ ផ្ទៃដែករលោងលើស្នូលរឹង — PU រ៉ុកវូល EPS ឬអាលុយមីញ៉ូមសំបុកឃ្មុំ — ផ្តល់ផ្ទៃរាបស្មើ គ្មានថ្នេរ ធន់នឹងសារធាតុគីមី ងាយស្រួលសម្អាត និងគ្មានធូលី។\n\nបន្ទះភ្ជាប់គ្នាដោយប្រព័ន្ធ tongue-and-groove ជាមួយស៊ីលីកូន បង្កើតជាស្រោមបិទជិត មានជ្រុងមូល (R≥30mm) គ្មានកន្លែងលាក់កខ្វក់។ កម្រាស់ ផ្ទៃ ស្នូល ពណ៌ និងការស្រោបប្រឆាំងស្តាទិច/បាក់តេរី អាចកំណត់តាមតម្រូវការ។",
+     "specs": [
+      {
+       "label": "កម្រាស់បន្ទះ",
+       "value": "50 / 75 / 100 / 150mm (តាមតម្រូវការ)"
+      },
+      {
+       "label": "ទទឹងមានប្រសិទ្ធភាព",
+       "value": "980 / 1150 / 1180mm"
+      },
+      {
+       "label": "សម្ភារៈផ្ទៃ",
+       "value": "ដែកលាបពណ៌ 0.4–0.8mm / ដែកអ៊ីណុក"
+      },
+      {
+       "label": "ជម្រើសស្នូល",
+       "value": "PU / រ៉ុកវូល / EPS / អាលុយមីញ៉ូមសំបុកឃ្មុំ"
+      },
+      {
+       "label": "កម្រិតធន់នឹងភ្លើង",
+       "value": "ថ្នាក់ A (រ៉ុកវូល) / B1 (ស្នូល PU)"
+      },
+      {
+       "label": "ការស្រោបផ្ទៃ",
+       "value": "PVDF ប្រឆាំងស្តាទិច / ម្សៅប្រឆាំងបាក់តេរី / SMP"
+      },
+      {
+       "label": "ប្រព័ន្ធភ្ជាប់",
+       "value": "Tongue-and-groove + ស៊ីលីកូន"
+      },
+      {
+       "label": "ជ្រុងមូល",
+       "value": "R≥30mm ការពារធូលី"
+      },
+      {
+       "label": "សមត្ថភាពទប់ទម្ងន់",
+       "value": "≥1.5 kN/m²"
+      },
+      {
+       "label": "កម្រិតស្អាត",
+       "value": "សមស្រប ISO 14644 ថ្នាក់ 5–8"
+      }
+     ],
+     "features": "ផ្ទៃរលោងគ្មានថ្នេរ ងាយផ្ទៀងផ្ទាត់\nជម្រើសស្នូល PU / រ៉ុកវូល / EPS / សំបុកឃ្មុំ\nមានជម្រើសធន់ភ្លើងថ្នាក់ A\nស្រោបប្រឆាំងស្តាទិច និងបាក់តេរី\nដំឡើងលឿន ងាយកែប្រែ\nជ្រុងមូល គ្មានកន្លែងលាក់ធូលី",
+     "applications": "បន្ទប់ផលិតឱសថ និងជីវបច្ចេកវិទ្យា\nបន្ទប់វះកាត់ និងបន្ទប់អ្នកជំងឺ\nបន្ទប់ស្អាតអេឡិចត្រូនិក និងស៊ីមីកុងដាក់ទ័រ\nតំបន់កែច្នៃ និងវេចខ្ចប់អាហារ\nមន្ទីរពិសោធន៍ និងកន្លែងស្រាវជ្រាវ\nបន្ទប់ត្រជាក់ និងតំបន់គ្រប់គ្រងសីតុណ្ហភាព",
+     "sort_order": 50,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/cleanroom-sandwich-panels.jpg",
+       "alt": "Cleanroom Sandwich Panels",
+       "filename": "cleanroom-sandwich-panels.jpg"
+      }
+     }
+    },
+    "translationOf": "products:sandwich-panels:en"
+   },
+   {
+    "id": "products:air-showers:en",
+    "slug": "air-showers",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Air Showers & Pass Boxes",
+     "tag": "Equipment",
+     "summary": "Personnel air showers and material transfer windows that remove surface contamination before entering clean zones.",
+     "intro": "Air showers blow HEPA-filtered, high-velocity air (up to 25 m/s) from stainless steel nozzles to strip dust and particles from personnel before they enter clean zones. Electronically interlocked doors force the shower cycle, preventing both doors from opening at the same time and keeping the cleanroom protected.\n\nPass boxes (material transfer windows) provide the same contamination barrier for tools, samples, and supplies — with mechanical or electronic interlocks and optional UV sterilisation. Both products are built in 304 stainless steel and available in sizes from single-person units to tunnel showers and custom pass-throughs.",
+     "specs": [
+      {
+       "label": "Chamber size (single)",
+       "value": "1150 × 1000 × 2050 mm (external)"
+      },
+      {
+       "label": "Chamber size (double)",
+       "value": "1300 × 1500 × 2050 mm (external)"
+      },
+      {
+       "label": "Nozzle velocity",
+       "value": "≥ 25 m/s (13 – 27 m/s adjustable)"
+      },
+      {
+       "label": "Nozzles",
+       "value": "6 – 36 stainless steel nozzles (single: 6–12, double: 18)"
+      },
+      {
+       "label": "Shower time",
+       "value": "0 – 99 s, programmable (default 10 – 15 s)"
+      },
+      {
+       "label": "Filtration",
+       "value": "Pre-filter + HEPA H14 (99.99% @ 0.3 μm)"
+      },
+      {
+       "label": "Door interlock",
+       "value": "Electronic interlock — one door opens at a time"
+      },
+      {
+       "label": "Control",
+       "value": "Microcomputer / PLC, LED display, voice prompt"
+      },
+      {
+       "label": "Material",
+       "value": "304 stainless steel interior / exterior options"
+      },
+      {
+       "label": "Power supply",
+       "value": "380 V / 50 Hz 3-phase or 220 V / 60 Hz 1-phase"
+      },
+      {
+       "label": "Pass box options",
+       "value": "Mechanical / electronic interlock, UV lamp, 304 stainless steel"
+      }
+     ],
+     "features": "HEPA H14 filtered high-velocity airflow\nElectronic double-door interlock\nAdjustable stainless steel nozzles\nMicrocomputer control with LED display & voice prompt\n304 stainless steel body, corrosion resistant\nCustom sizes: single, double, tunnel & pass boxes",
+     "applications": "Cleanroom personnel entry\nPharmaceutical & biotech facilities\nElectronics & semiconductor plants\nFood & beverage processing\nHospital pharmacies & labs\nMaterial transfer between clean grades",
+     "sort_order": 60,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/air-shower.jpg",
+       "alt": "Air Showers & Pass Boxes",
+       "filename": "air-shower.jpg"
+      }
+     }
+    }
+   },
+   {
+    "id": "products:air-showers:zh",
+    "slug": "air-showers",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "风淋室与传递窗",
+     "tag": "设备",
+     "summary": "人员风淋室与物料传递窗，在进入洁净区前清除表面污染。",
+     "intro": "风淋室通过不锈钢喷嘴喷射 HEPA 过滤后的高速气流（最高 25 m/s），在人员进入洁净区前吹除衣物表面的灰尘与微粒。电子互锁门强制完成吹淋循环，确保两扇门不能同时开启，持续保护洁净区。\n\n传递窗（物料转移窗口）为工具、样品和耗材提供同样的污染隔离屏障——配备机械或电子互锁，可选配紫外线杀菌。两款产品均采用 304 不锈钢制造，尺寸覆盖单人、双人、通道式风淋室及定制传递窗。",
+     "specs": [
+      {
+       "label": "单人尺寸",
+       "value": "1150×1000×2050mm（外尺寸）"
+      },
+      {
+       "label": "双人尺寸",
+       "value": "1300×1500×2050mm（外尺寸）"
+      },
+      {
+       "label": "喷嘴风速",
+       "value": "≥25 m/s（13–27 m/s 可调）"
+      },
+      {
+       "label": "喷嘴数量",
+       "value": "6–36 个不锈钢喷嘴（单人 6–12，双人 18）"
+      },
+      {
+       "label": "吹淋时间",
+       "value": "0–99 秒可编程（默认 10–15 秒）"
+      },
+      {
+       "label": "过滤系统",
+       "value": "初效 + HEPA H14（99.99% @0.3μm）"
+      },
+      {
+       "label": "门互锁",
+       "value": "电子互锁——两门不能同时开启"
+      },
+      {
+       "label": "控制系统",
+       "value": "微电脑 / PLC，LED 显示，语音提示"
+      },
+      {
+       "label": "材质",
+       "value": "304 不锈钢（内外可选）"
+      },
+      {
+       "label": "电源",
+       "value": "380V/50Hz 三相 或 220V/60Hz 单相"
+      },
+      {
+       "label": "传递窗选项",
+       "value": "机械/电子互锁、紫外杀菌灯、304 不锈钢"
+      }
+     ],
+     "features": "HEPA H14 高效过滤气流\n双门电子互锁\n不锈钢喷嘴角度可调\n微电脑控制，LED 显示与语音提示\n304 不锈钢壳体，耐腐蚀\n尺寸定制：单人、双人、通道式及传递窗",
+     "applications": "洁净室人员入口\n制药及生物科技工厂\n电子、半导体工厂\n食品饮料加工\n医院药房与实验室\n不同洁净等级间物料传递",
+     "sort_order": 60,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/air-shower.jpg",
+       "alt": "Air Showers & Pass Boxes",
+       "filename": "air-shower.jpg"
+      }
+     }
+    },
+    "translationOf": "products:air-showers:en"
+   },
+   {
+    "id": "products:air-showers:km",
+    "slug": "air-showers",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ផ្កាឈូកខ្យល់ និងប្រអប់ឆ្លងសម្ភារៈ",
+     "tag": "ឧបករណ៍",
+     "summary": "ផ្ទះខ្យល់បុគ្គលិក និងវីនដូរឆ្លងកាត់សម្ភារៈ ដែលយកការពាលីផ្ទៃចេញ មុនពេលចូលតំបន់ស្អាត។",
+     "intro": "ផ្កាឈូកខ្យល់ បក់ខ្យល់ល្បឿនខ្ពស់ដែលចម្រោះដោយ HEPA (រហូតដល់ 25 m/s) ពីក្បាលបាញ់ដែកអ៊ីណុក ដើម្បីបំបាត់ធូលី និងភាគល្អិតពីសម្លៀកបំពាក់ មុនចូលតំបន់ស្អាត។ ទ្វារភ្ជាប់អន្តរកម្មអេឡិចត្រូនិក បង្ខំឱ្យដំណើរការផ្កាឈូកខ្យល់ ការពារការបើកទ្វារទាំងពីរក្នុងពេលតែមួយ។\n\nប្រអប់ឆ្លងសម្ភារៈ ផ្តល់របាំងការពារការចម្លងរោគដូចគ្នាសម្រាប់ឧបករណ៍ គំរូ និងសម្ភារៈ — មានអន្តរកម្មមេកានិក ឬអេឡិចត្រូនិក និងអាចបំពាក់អំពូល UV សម្លាប់មេរោគ។ ផលិតពីដែកអ៊ីណុក 304។",
+     "specs": [
+      {
+       "label": "ទំហំស្តង់ដារ (ម្នាក់)",
+       "value": "1150×1000×2050mm"
+      },
+      {
+       "label": "ទំហំ (ពីរនាក់)",
+       "value": "1300×1500×2050mm"
+      },
+      {
+       "label": "ល្បឿនក្បាលបាញ់",
+       "value": "≥25 m/s (13–27 m/s អាចលៃតម្រូវបាន)"
+      },
+      {
+       "label": "ចំនួនក្បាលបាញ់",
+       "value": "6–36 ក្បាល (ម្នាក់ 6–12 ពីរនាក់ 18)"
+      },
+      {
+       "label": "រយៈពេលបក់",
+       "value": "0–99 វិនាទី (លំនាំដើម 10–15 វិនាទី)"
+      },
+      {
+       "label": "ប្រព័ន្ធចម្រោះ",
+       "value": "តម្រងបឋម + HEPA H14 (99.99% @0.3μm)"
+      },
+      {
+       "label": "ការភ្ជាប់ទ្វារ",
+       "value": "អន្តរកម្មអេឡិចត្រូនិក — បើកតែមួយផ្លុំក្នុងពេលតែមួយ"
+      },
+      {
+       "label": "ប្រព័ន្ធគ្រប់គ្រង",
+       "value": "PLC អេក្រង់ LED សំឡេងរំលឹក"
+      },
+      {
+       "label": "សម្ភារៈ",
+       "value": "ដែកអ៊ីណុក 304"
+      },
+      {
+       "label": "ថាមពល",
+       "value": "380V/50Hz 3ដំណាក់ ឬ 220V/60Hz 1ដំណាក់"
+      },
+      {
+       "label": "ជម្រើសប្រអប់ឆ្លង",
+       "value": "អន្តរកម្មមេកានិក/អេឡិចត្រូនិក អំពូល UV ដែកអ៊ីណុក 304"
+      }
+     ],
+     "features": "ខ្យល់ល្បឿនខ្ពស់ចម្រោះ HEPA H14\nការភ្ជាប់ទ្វារពីរអេឡិចត្រូនិក\nក្បាលបាញ់ដែកអ៊ីណុកអាចលៃតម្រូវបាន\nការគ្រប់គ្រង PLC អេក្រង់ LED សំឡេង\nតួដែកអ៊ីណុក 304 ធន់នឹងច្រេះ\nទំហំតាមតម្រូវការ៖ ម្នាក់ ពីរនាក់ រូង និងប្រអប់ឆ្លង",
+     "applications": "ច្រកចូលបុគ្គលិកបន្ទប់ស្អាត\nរោងចក្រឱសថ និងជីវបច្ចេកវិទ្យា\nរោងចក្រអេឡិចត្រូនិក និងស៊ីមីកុងដាក់ទ័រ\nកែច្នៃអាហារ និងភេសជ្ជៈ\nឱសថស្ថានមន្ទីរពេទ្យ និងមន្ទីរពិសោធន៍\nការផ្ទេរសម្ភារៈរវាងកម្រិតស្អាត",
+     "sort_order": 60,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/air-shower.jpg",
+       "alt": "Air Showers & Pass Boxes",
+       "filename": "air-shower.jpg"
+      }
+     }
+    },
+    "translationOf": "products:air-showers:en"
+   },
+   {
+    "id": "products:windows-lighting:en",
+    "slug": "windows-lighting",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Cleanroom Windows & Lighting",
+     "tag": "Accessory",
+     "summary": "Flush-mounted observation windows and LED lighting fixtures designed for cleanroom ceiling and wall systems.",
+     "intro": "CROWN flush-mounted observation windows and sealed LED lighting complete the cleanroom envelope. Observation windows are double-glazed with sealed frames that sit flush with the panel surface — no lips, no crevices, no dust traps — so the wall stays smooth and easy to sanitise while staff and inspectors can see inside.\n\nCleanroom LED luminaires are recessed into the ceiling grid with airtight gaskets, delivering even, glare-free illumination from sealed housings rated for clean environments. Both products integrate with our sandwich panel systems and are available in standard or custom sizes.",
+     "specs": [
+      {
+       "label": "Window type",
+       "value": "Flush double-glazed observation window"
+      },
+      {
+       "label": "Window sizes",
+       "value": "Standard & custom (e.g. 600 × 600, 800 × 500 mm)"
+      },
+      {
+       "label": "Frame",
+       "value": "Aluminium / stainless steel, sealed with silicone"
+      },
+      {
+       "label": "Installation",
+       "value": "Recessed into sandwich panel wall, flush surface"
+      },
+      {
+       "label": "Luminaire type",
+       "value": "LED panel luminaire, 600 × 600 / 1200 × 300 mm"
+      },
+      {
+       "label": "Sealing",
+       "value": "Airtight gasket, IP40 – IP65 rated"
+      },
+      {
+       "label": "Colour temperature",
+       "value": "4000 – 6500 K, CRI ≥ 80"
+      },
+      {
+       "label": "Lighting installation",
+       "value": "Recessed in ceiling grid, flush with panel"
+      },
+      {
+       "label": "Compatibility",
+       "value": "Integrates with CROWN sandwich panel & ceiling systems"
+      }
+     ],
+     "features": "Flush double-glazed windows — no dust traps\nSealed aluminium / stainless frames\nAirtight LED luminaires, IP40 – IP65\nEven, glare-free illumination\nCustom sizes & configurations\nEasy to clean and sanitise",
+     "applications": "Cleanroom walls & ceiling observation\nOperating rooms & sterile corridors\nPharmaceutical corridors & changing rooms\nLaboratory pass-through viewing\nISO 5 – 8 cleanroom lighting\nGMP production area lighting",
+     "sort_order": 70,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/cleanroom-windows.jpg",
+       "alt": "Cleanroom Windows & Lighting",
+       "filename": "cleanroom-windows.jpg"
+      }
+     }
+    }
+   },
+   {
+    "id": "products:windows-lighting:zh",
+    "slug": "windows-lighting",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "洁净窗与洁净照明",
+     "tag": "配件",
+     "summary": "嵌入式观察窗与 LED 照明灯具，专为洁净室吊顶与墙面系统设计。",
+     "intro": "CROWN 平齐式观察窗与密封 LED 灯具完善洁净室围护结构。观察窗采用双层中空玻璃，窗框与板面完全平齐——无凸台、无缝隙、无积尘死角——墙面保持平滑易消毒，同时便于工作人员与检查人员观察内部。\n\n洁净室 LED 灯具以气密垫圈嵌入吊顶龙骨，密封灯体提供均匀、无眩光的照明，防护等级满足洁净环境要求。两款产品均与我们的夹芯板系统无缝集成，提供标准及定制尺寸。",
+     "specs": [
+      {
+       "label": "观察窗类型",
+       "value": "平齐式双层中空玻璃观察窗"
+      },
+      {
+       "label": "观察窗尺寸",
+       "value": "标准及定制（如 600×600、800×500mm）"
+      },
+      {
+       "label": "窗框",
+       "value": "铝合金 / 不锈钢，硅胶密封"
+      },
+      {
+       "label": "安装方式",
+       "value": "嵌入夹芯板墙体，表面平齐"
+      },
+      {
+       "label": "灯具类型",
+       "value": "LED 面板灯，600×600 / 1200×300mm"
+      },
+      {
+       "label": "密封等级",
+       "value": "气密垫圈，防护等级 IP40–IP65"
+      },
+      {
+       "label": "色温",
+       "value": "4000–6500K，显色指数 Ra≥80"
+      },
+      {
+       "label": "照明安装",
+       "value": "嵌入吊顶龙骨，与板面平齐"
+      },
+      {
+       "label": "适配系统",
+       "value": "与 CROWN 夹芯板及吊顶系统集成"
+      }
+     ],
+     "features": "平齐双层玻璃观察窗，无积尘死角\n铝合金 / 不锈钢密封窗框\n气密 LED 灯具，IP40–IP65\n照明均匀无眩光\n尺寸与配置可定制\n易于清洁与消毒",
+     "applications": "洁净室墙体与吊顶观察\n手术室与无菌走廊\n制药走廊与更衣间\n实验室传递观察\nISO 5–8 级洁净室照明\nGMP 生产区照明",
+     "sort_order": 70,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/cleanroom-windows.jpg",
+       "alt": "Cleanroom Windows & Lighting",
+       "filename": "cleanroom-windows.jpg"
+      }
+     }
+    },
+    "translationOf": "products:windows-lighting:en"
+   },
+   {
+    "id": "products:windows-lighting:km",
+    "slug": "windows-lighting",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "បង្អួច និងភ្លើងបំភ្លឺបន្ទប់ស្អាត",
+     "tag": "គ្រឿងបន្លាស់",
+     "summary": "វីនដូរមើលបង្កប់ និងពន្ធប LED សម្រាប់ប្រព័ន្ធពដែញ និងជញ្ជាំងបន្ទប់ស្អាត។",
+     "intro": "បង្អួចមើលតម្រៀបស្មើ និងភ្លើង LED បិទជិតរបស់ CROWN បំពេញស្រោមបន្ទប់ស្អាត។ បង្អួចមើលមានកញ្ចក់ពីរជាន់ ស៊ុមបិទជិត តម្រៀបស្មើជាមួយផ្ទៃបន្ទះ — គ្មានគែម គ្មានថ្នេរ គ្មានកន្លែងលាក់ធូលី — ជញ្ជាំងរលោង ងាយសម្លាប់មេរោគ និងអាចសង្កេតខាងក្នុងបាន។\n\nភ្លើង LED បន្ទប់ស្អាត ដាក់ចូលក្នុងពិដានជាមួយខ្សែកៅស៊ូបិទជិត ផ្តល់ពន្លឺស្មើៗ គ្មានពន្លឺឆ្លុះ ពីតួភ្លើងបិទជិតសម្រាប់បរិស្ថានស្អាត។ ផលិតផលទាំងពីររួមបញ្ចូលជាមួយប្រព័ន្ធបន្ទះសាំងវិចរបស់យើង។",
+     "specs": [
+      {
+       "label": "ប្រភេទបង្អួច",
+       "value": "កញ្ចក់ពីរជាន់ តម្រៀបស្មើ"
+      },
+      {
+       "label": "ទំហំបង្អួច",
+       "value": "ស្តង់ដារ និងតាមតម្រូវការ"
+      },
+      {
+       "label": "ស៊ុម",
+       "value": "អាលុយមីញ៉ូម / ដែកអ៊ីណុក បិទជិតស៊ីលីកូន"
+      },
+      {
+       "label": "របៀបដំឡើង",
+       "value": "ដាក់ចូលក្នុងជញ្ជាំង ផ្ទៃស្មើ"
+      },
+      {
+       "label": "ប្រភេទភ្លើង",
+       "value": "LED បន្ទះ 600×600 / 1200×300mm"
+      },
+      {
+       "label": "កម្រិតបិទជិត",
+       "value": "ខ្សែកៅស៊ូបិទជិត IP40–IP65"
+      },
+      {
+       "label": "សីតុណ្ហភាពពណ៌",
+       "value": "4000–6500K CRI≥80"
+      },
+      {
+       "label": "ការដំឡើងភ្លើង",
+       "value": "ដាក់ចូលពិដាន ផ្ទៃស្មើបន្ទះ"
+      },
+      {
+       "label": "ភាពឆបគ្នា",
+       "value": "រួមបញ្ចូលជាមួយបន្ទះសាំងវិច CROWN"
+      }
+     ],
+     "features": "បង្អួចកញ្ចក់ពីរជាន់ គ្មានកន្លែងលាក់ធូលី\nស៊ុមអាលុយមីញ៉ូម/ដែកអ៊ីណុកបិទជិត\nភ្លើង LED បិទជិត IP40–IP65\nពន្លឺស្មើ គ្មានឆ្លុះ\nទំហំតាមតម្រូវការ\nងាយសម្អាត និងសម្លាប់មេរោគ",
+     "applications": "ការសង្កេតជញ្ជាំង និងពិដានបន្ទប់ស្អាត\nបន្ទប់វះកាត់ និងច្រករបៀងគ្មានមេរោគ\nច្រករបៀងឱសថ និងបន្ទប់ប្តូរសម្លៀកបំពាក់\nការមើលឆ្លងកាត់ក្នុងមន្ទីរពិសោធន៍\nភ្លើងបន្ទប់ស្អាត ISO 5–8\nភ្លើងតំបន់ផលិតកម្ម GMP",
+     "sort_order": 70,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/cleanroom-windows.jpg",
+       "alt": "Cleanroom Windows & Lighting",
+       "filename": "cleanroom-windows.jpg"
+      }
+     }
+    },
+    "translationOf": "products:windows-lighting:en"
+   },
+   {
+    "id": "products:air-filtration-system:en",
+    "slug": "air-filtration-system",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Air Filtration Systems",
+     "tag": "Filtration",
+     "summary": "HEPA/ULPA filter units, FFU (Fan Filter Units), and air purification equipment for ISO-classified cleanrooms.",
+     "intro": "Cleanrooms live or die by their air. CROWN supplies HEPA/ULPA filters and Fan Filter Units (FFU) that deliver the uniform, unidirectional airflow (0.45 m/s face velocity) required for ISO 14644 Class 1 – 8 environments. EC brushless motors cut energy use by up to 50% while keeping noise at 42 – 56 dBA.\n\nFrom ceiling-mounted FFU grids to terminal HEPA boxes for laminar flow hoods and operating theatres, every unit is leak-tested and can be integrated into a central monitoring system for speed, pressure and filter-life tracking.",
+     "specs": [
+      {
+       "label": "Unit sizes",
+       "value": "575 × 575 / 575 × 1175 / 1175 × 1175 mm"
+      },
+      {
+       "label": "Face velocity",
+       "value": "0.45 m/s (± 20%, adjustable)"
+      },
+      {
+       "label": "Airflow",
+       "value": "450 – 2,500 m³/h per unit"
+      },
+      {
+       "label": "Static pressure",
+       "value": "90 – 260 Pa"
+      },
+      {
+       "label": "Filter efficiency",
+       "value": "HEPA H13–H14 (99.99%) / ULPA U15–U17 (99.9995%)"
+      },
+      {
+       "label": "Motor",
+       "value": "EC brushless DC, 50 – 300 W, 30–50% energy saving"
+      },
+      {
+       "label": "Noise",
+       "value": "42 – 56 dBA"
+      },
+      {
+       "label": "Filter life",
+       "value": "> 50,000 hours (motor MTBF)"
+      },
+      {
+       "label": "Installation",
+       "value": "Ceiling recessed, side mount, or rail sliding"
+      },
+      {
+       "label": "Control",
+       "value": "Stepless / 3-speed, RS-485 group control, pressure & filter monitoring"
+      },
+      {
+       "label": "Compliance",
+       "value": "ISO 14644 Class 1 – 8, leak-tested per EN 1822"
+      }
+     ],
+     "features": "HEPA H13–H14 / ULPA U15–U17 filtration\nUniform 0.45 m/s laminar airflow\nEC brushless motor, 30–50% energy saving\nLow noise: 42 – 56 dBA\nLeak-tested, zero bypass sealing\nGroup control with RS-485 & monitoring",
+     "applications": "ISO 5 – 8 cleanroom ceilings\nPharmaceutical aseptic filling lines\nOperating theatre laminar flow\nSemiconductor & electronics fabs\nHospital isolation rooms\nBiosafety & research laboratories",
+     "sort_order": 80,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/air-filtration-system.jpg",
+       "alt": "Air Filtration Systems",
+       "filename": "air-filtration-system.jpg"
+      }
+     }
+    }
+   },
+   {
+    "id": "products:air-filtration-system:zh",
+    "slug": "air-filtration-system",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "空气过滤系统",
+     "tag": "过滤",
+     "summary": "HEPA/ULPA 过滤单元、FFU 风机过滤单元及空气净化设备，用于 ISO 等级洁净室。",
+     "intro": "洁净室的成败取决于空气。CROWN 供应 HEPA/ULPA 过滤器与风机过滤单元（FFU），提供 ISO 14644 1–8 级环境所需的均匀单向气流（面风速 0.45 m/s）。EC 无刷电机节能高达 50%，噪音仅 42–56 dBA。\n\n从吊顶 FFU 阵列到层流罩与手术室末端 HEPA 送风箱，每台机组出厂均经检漏测试，并可与中央监控系统集成，实时追踪风速、压差与滤网寿命。",
+     "specs": [
+      {
+       "label": "机组尺寸",
+       "value": "575×575 / 575×1175 / 1175×1175mm"
+      },
+      {
+       "label": "面风速",
+       "value": "0.45 m/s（±20%，可调）"
+      },
+      {
+       "label": "风量",
+       "value": "单台 450–2500 m³/h"
+      },
+      {
+       "label": "静压",
+       "value": "90–260 Pa"
+      },
+      {
+       "label": "过滤效率",
+       "value": "HEPA H13–H14（99.99%）/ ULPA U15–U17（99.9995%）"
+      },
+      {
+       "label": "电机",
+       "value": "EC 无刷直流电机，50–300W，节能 30–50%"
+      },
+      {
+       "label": "噪音",
+       "value": "42–56 dBA"
+      },
+      {
+       "label": "滤网寿命",
+       "value": ">5 万小时（电机平均无故障时间）"
+      },
+      {
+       "label": "安装方式",
+       "value": "吊顶嵌入式 / 侧装 / 轨道滑动"
+      },
+      {
+       "label": "控制方式",
+       "value": "无级/三速调速，RS-485 群控，压差与滤网监测"
+      },
+      {
+       "label": "符合标准",
+       "value": "ISO 14644 1–8 级，按 EN 1822 检漏"
+      }
+     ],
+     "features": "HEPA H13–H14 / ULPA U15–U17 高效过滤\n0.45 m/s 均匀层流\nEC 无刷电机，节能 30–50%\n低噪音 42–56 dBA\n出厂检漏，零旁通密封\nRS-485 群控与监控系统",
+     "applications": "ISO 5–8 级洁净室吊顶\n制药无菌灌装线\n手术室层流送风\n半导体与电子工厂\n医院隔离病房\n生物安全与研究实验室",
+     "sort_order": 80,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/air-filtration-system.jpg",
+       "alt": "Air Filtration Systems",
+       "filename": "air-filtration-system.jpg"
+      }
+     }
+    },
+    "translationOf": "products:air-filtration-system:en"
+   },
+   {
+    "id": "products:air-filtration-system:km",
+    "slug": "air-filtration-system",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ប្រព័ន្ធចម្រោះខ្យល់",
+     "tag": "ចម្រោះ",
+     "summary": "ផ្នែកបំបូន HEPA/ULPA ផ្នែក FFU (Fan Filter Units) និងឧបករណ៍សម្អាតខ្យល់ សម្រាប់បន្ទប់ស្អាតថ្នាក់ ISO។",
+     "intro": "ខ្យល់គឺជាចំណុចសំខាន់នៃបន្ទប់ស្អាត។ CROWN ផ្គត់ផ្គង់តម្រង HEPA/ULPA និង Fan Filter Unit (FFU) ដែលផ្តល់លំហូរខ្យល់ឯកសណ្ឋាន (ល្បឿន 0.45 m/s) សម្រាប់បរិស្ថាន ISO 14644 ថ្នាក់ 1–8។ ម៉ូទ័រ EC គ្មានជក់ សន្សំថាមពលរហូតដល់ 50% សំឡេងត្រឹម 42–56 dBA។\n\nពីក្រឡាចត្រង្គ FFU លើពិដាន រហូតដល់ប្រអប់ HEPA សម្រាប់បន្ទប់វះកាត់ រាល់គ្រឿងត្រូវបានធ្វើតេស្តការលេចធ្លាយ និងអាចភ្ជាប់ប្រព័ន្ធត្រួតពិនិត្យកណ្តាលសម្រាប់តាមដានល្បឿន សម្ពាធ និងអាយុកាលតម្រង។",
+     "specs": [
+      {
+       "label": "ទំហំគ្រឿង",
+       "value": "575×575 / 575×1175 / 1175×1175mm"
+      },
+      {
+       "label": "ល្បឿនផ្ទៃ",
+       "value": "0.45 m/s (±20% អាចលៃតម្រូវបាន)"
+      },
+      {
+       "label": "បរិមាណខ្យល់",
+       "value": "450–2500 m³/h ក្នុងមួយគ្រឿង"
+      },
+      {
+       "label": "សម្ពាធស្តាទិច",
+       "value": "90–260 Pa"
+      },
+      {
+       "label": "ប្រសិទ្ធភាពតម្រង",
+       "value": "HEPA H13–H14 (99.99%) / ULPA U15–U17 (99.9995%)"
+      },
+      {
+       "label": "ម៉ូទ័រ",
+       "value": "EC គ្មានជក់ 50–300W សន្សំថាមពល 30–50%"
+      },
+      {
+       "label": "សំឡេង",
+       "value": "42–56 dBA"
+      },
+      {
+       "label": "អាយុកាលតម្រង",
+       "value": ">50,000 ម៉ោង"
+      },
+      {
+       "label": "របៀបដំឡើង",
+       "value": "ដាក់លើពិដាន ចំហៀង ឬផ្លូវរអិល"
+      },
+      {
+       "label": "ការគ្រប់គ្រង",
+       "value": "លៃតម្រូវល្បឿន RS-485 ក្រុម តាមដានសម្ពាធ និងតម្រង"
+      },
+      {
+       "label": "ស្តង់ដារ",
+       "value": "ISO 14644 ថ្នាក់ 1–8 តេស្តលេចធ្លាយ EN 1822"
+      }
+     ],
+     "features": "តម្រង HEPA H13–H14 / ULPA U15–U17\nលំហូរខ្យល់ស្មើ 0.45 m/s\nម៉ូទ័រ EC សន្សំថាមពល 30–50%\nសំឡេងទាប 42–56 dBA\nតេស្តលេចធ្លាយ បិទជិតគ្មានលេច\nគ្រប់គ្រងក្រុម RS-485 និងតាមដាន",
+     "applications": "ពិដានបន្ទប់ស្អាត ISO 5–8\nខ្សែបំពេញឱសថគ្មានមេរោគ\nលំហូរខ្យល់បន្ទប់វះកាត់\nរោងចក្រស៊ីមីកុងដាក់ទ័រ និងអេឡិចត្រូនិក\nបន្ទប់ដាច់ដោយឡែកមន្ទីរពេទ្យ\nមន្ទីរពិសោធន៍ស្រាវជ្រាវ និងសុវត្ថិភាពជីវសាស្ត្រ",
+     "sort_order": 80,
+     "image": {
+      "$media": {
+       "url": "https://cacrown.com/images/projects/air-filtration-system.jpg",
+       "alt": "Air Filtration Systems",
+       "filename": "air-filtration-system.jpg"
+      }
+     }
+    },
+    "translationOf": "products:air-filtration-system:en"
+   },
+   {
+    "id": "products:glass-partitions:en",
+    "slug": "glass-partitions",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Glass Doors & Partitions",
+     "tag": "Glass",
+     "summary": "Tempered glass doors, frameless partitions and storefront glazing for offices, showrooms, clinics and shops.",
+     "intro": "CROWN measures, supplies and installs glass for commercial interiors and entrances: tempered glass doors, frameless and framed glass partitions, and storefront glazing. Glass work is often combined with our automatic sliding doors for a complete entrance.\n\nGlass type, thickness, hardware and finish are chosen to suit each opening, and our own installation team handles the work on site.",
+     "specs": [],
+     "features": "Tempered safety glass\nFrameless and framed partition systems\nGlass swing and sliding doors\nStorefront and entrance glazing\nWorks with CROWN automatic doors\nMeasured and installed by our own team",
+     "applications": "Office partitions and meeting rooms\nShop fronts and showrooms\nClinic and hospital interiors\nHotel and bank lobbies",
+     "sort_order": 90
+    }
+   },
+   {
+    "id": "products:glass-partitions:zh",
+    "slug": "glass-partitions",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "玻璃门与玻璃隔断工程",
+     "tag": "玻璃",
+     "summary": "钢化玻璃门、无框玻璃隔断及店面玻璃工程，适用于写字楼、展厅、诊所与商铺。",
+     "intro": "CROWN 为商业室内与入口提供测量、供货与安装的一站式玻璃工程：钢化玻璃门、无框及有框玻璃隔断、店面玻璃。玻璃工程常与我们的自动感应门搭配，打造完整入口。\n\n玻璃种类、厚度、五金与表面处理按每个开口的需求选择，由我们自己的安装团队现场施工。",
+     "specs": [],
+     "features": "钢化安全玻璃\n无框及有框隔断系统\n玻璃平开门与推拉门\n店面及入口玻璃\n可与 CROWN 自动门配套\n自有团队测量与安装",
+     "applications": "写字楼隔断与会议室\n店面与展厅\n诊所与医院室内\n酒店与银行大堂",
+     "sort_order": 90
+    },
+    "translationOf": "products:glass-partitions:en"
+   },
+   {
+    "id": "products:glass-partitions:km",
+    "slug": "glass-partitions",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ទ្វារកញ្ចក់ និងជញ្ជាំងកញ្ចក់",
+     "tag": "កញ្ចក់",
+     "summary": "ទ្វារកញ្ចក់រឹង ជញ្ជាំងកញ្ចក់គ្មានស៊ុម និងកញ្ចក់មុខហាង សម្រាប់ការិយាល័យ សាលតាំងពិព័រណ៍ គ្លីនិក និងហាង។",
+     "intro": "CROWN វាស់វែង ផ្គត់ផ្គង់ និងដំឡើងកញ្ចក់សម្រាប់ផ្ទៃខាងក្នុង និងច្រកចូលពាណិជ្ជកម្ម៖ ទ្វារកញ្ចក់រឹង ជញ្ជាំងកញ្ចក់មានស៊ុម និងគ្មានស៊ុម និងកញ្ចក់មុខហាង។ ការងារកញ្ចក់ច្រើនតែរួមជាមួយទ្វាររអិលស្វ័យប្រវត្តិរបស់យើង។\n\nប្រភេទកញ្ចក់ កម្រាស់ គ្រឿងបន្លាស់ និងការបញ្ចប់ ត្រូវបានជ្រើសរើសតាមច្រកនីមួយៗ ហើយក្រុមដំឡើងរបស់យើងផ្ទាល់ធ្វើការនៅការដ្ឋាន។",
+     "specs": [],
+     "features": "កញ្ចក់រឹងសុវត្ថិភាព\nប្រព័ន្ធជញ្ជាំងកញ្ចក់គ្មានស៊ុម និងមានស៊ុម\nទ្វារកញ្ចក់បើក និងរអិល\nកញ្ចក់មុខហាង និងច្រកចូល\nប្រើរួមជាមួយទ្វារស្វ័យប្រវត្តិ CROWN\nវាស់ និងដំឡើងដោយក្រុមរបស់យើង",
+     "applications": "ជញ្ជាំងការិយាល័យ និងបន្ទប់ប្រជុំ\nមុខហាង និងសាលតាំងពិព័រណ៍\nផ្ទៃក្នុងគ្លីនិក និងមន្ទីរពេទ្យ\nឡប់ប៊ីសណ្ឋាគារ និងធនាគារ",
+     "sort_order": 90
+    },
+    "translationOf": "products:glass-partitions:en"
+   }
+  ],
+  "news": [
+   {
+    "id": "news:cleanroom-panels-guide:en",
+    "slug": "cleanroom-panels-guide",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "How to Choose the Right Cleanroom Panels",
+     "date": "2025-08-18T09:00:00.000Z",
+     "excerpt": "Core material, surface coating, and fire rating — the three key factors when selecting sandwich panels for pharma and food cleanrooms.",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k1",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2",
+         "text": "Cleanroom wall panels are the backbone of your controlled environment. The core material determines insulation, fire resistance, and structural rigidity — EPS is economical, PIR/PU offers better insulation, and rock wool provides superior fire ratings for stricter building codes.",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k3",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4",
+         "text": "Surface coating matters just as much: cleanrooms handling chemicals or frequent washdowns should use galvanized steel with anti-corrosion finishes, while pharmaceutical facilities often prefer powder-coated or stainless-steel surfaces for easy validation. Always verify the panel's fire rating matches your local regulations before purchase.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "news:cleanroom-panels-guide:zh",
+    "slug": "cleanroom-panels-guide",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "如何为洁净室选择合适的洁净板材",
+     "date": "2025-08-18T09:00:00.000Z",
+     "excerpt": "芯材、面涂层与防火等级——制药和食品洁净室选择夹芯板的三大关键因素。",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k5",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6",
+         "text": "洁净室墙板是受控环境的骨架。芯材决定保温、防火与结构强度——EPS 经济实惠，PIR/PU 保温更佳，岩棉则提供更高的防火等级，满足更严格的建筑规范。",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k7",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k8",
+         "text": "表面涂层同样关键：处理化学品或频繁冲洗的洁净室应选用带防腐蚀涂层的镀锌钢板，而制药设施常偏好粉末涂层或不锈钢表面，便于验证。购买前务必确认板材防火等级符合当地法规。",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:cleanroom-panels-guide:en"
+   },
+   {
+    "id": "news:cleanroom-panels-guide:km",
+    "slug": "cleanroom-panels-guide",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "របៀបជ្រើសរើសបន្ទះបន្ទប់ស្អាតត្រឹមត្រូវ",
+     "date": "2025-08-18T09:00:00.000Z",
+     "excerpt": "សម្ភារៈស្នូល ការលាបផ្ទៃ និងកម្រិតប្រឆាំងភ្លើង — កត្តាសំខាន់ទាំងបីក្នុងការជ្រើសរើសបន្ទះសម្រាប់បន្ទប់ស្អាតឱសថ និងអាហារ។",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k9",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k10",
+         "text": "បន្ទះជញ្ជាំងបន្ទប់ស្អាតជាឆ្អឹងខ្នងនៃបរិស្ថានគ្រប់គ្រងរបស់អ្នក។ សម្ភារៈស្នូលកំណត់អ៊ីសូឡង់ ការប្រឆាំងភ្លើង និងភាពរឹងមាំ — EPS ថោកសមរម្យ PIR/PU អ៊ីសូឡង់ល្អជាង រីឯរ៉ុកវូល (rock wool) ផ្តល់កម្រិតប្រឆាំងភ្លើងខ្ពស់ជាងសម្រាប់តម្រូវការសំណង់តឹងរឹង។",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k11",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k12",
+         "text": "ការលាបផ្ទៃក៏សំខាន់ដូចគ្នា៖ បន្ទប់ស្អាតដែលប្រើសារធាតុគីមី ឬលាងញឹកញាប់គួរប្រើដែកស័ង្កសីដែលមានថ្នាំការពារច្រេះ រីឯរោងចក្រឱសថច្រើនចូលចិត្តផ្ទៃលាបម្សៅ ឬដែកអ៊ីណុកសម្រាប់ងាយស្រួលក្នុងការធ្វើវាលីដាស្យុង។ ត្រូវប្រាកដថាកម្រិតប្រឆាំងភ្លើងរបស់បន្ទះត្រូវនឹងច្បាប់ក្នុងតំបន់របស់អ្នកមុនពេលទិញ។",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:cleanroom-panels-guide:en"
+   },
+   {
+    "id": "news:iso-14644-classes:en",
+    "slug": "iso-14644-classes",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "ISO 14644 Cleanroom Classes Explained",
+     "date": "2025-08-12T09:00:00.000Z",
+     "excerpt": "From ISO 5 to ISO 8 — what the class numbers mean, how they are measured, and how to choose the right level for your process.",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k13",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k14",
+         "text": "Cleanroom classifications are defined by the ISO 14644 standard, which sets the maximum allowable concentration of airborne particles per cubic meter. An ISO 5 room permits only 3,520 particles of 0.5 μm or larger per cubic meter, while an ISO 8 room permits 3,520,000 — a thousand-fold difference.",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k15",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k16",
+         "text": "Before designing a cleanroom, determine the class your process actually requires. Pharmaceutical filling typically needs ISO 5-7, while general electronics assembly often works well at ISO 7-8. Choosing a stricter class than necessary significantly increases construction and operating costs.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "news:iso-14644-classes:zh",
+    "slug": "iso-14644-classes",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "ISO 14644 洁净室等级详解",
+     "date": "2025-08-12T09:00:00.000Z",
+     "excerpt": "从 ISO 5 到 ISO 8——等级数字的含义、测量方法，以及如何为您的工艺选择正确的级别。",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k17",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k18",
+         "text": "洁净室等级由 ISO 14644 标准定义，按每立方米空气中允许的最大颗粒物浓度衡量。ISO 5 级房间每立方米仅允许 3,520 个 ≥0.5μm 颗粒，而 ISO 8 级允许 3,520,000 个——相差一千倍。",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k19",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k20",
+         "text": "设计洁净室前，先确定您的工艺实际需要的等级。制药灌装通常需要 ISO 5-7，一般电子组装在 ISO 7-8 即可。选择比实际更严格的等级会显著增加建设与运行成本。",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:iso-14644-classes:en"
+   },
+   {
+    "id": "news:iso-14644-classes:km",
+    "slug": "iso-14644-classes",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ការពន្យល់ពីកម្រិតបន្ទប់ស្អាត ISO 14644",
+     "date": "2025-08-12T09:00:00.000Z",
+     "excerpt": "ពី ISO 5 ដល់ ISO 8 — អត្ថន័យនៃលេខកម្រិត វិធីវាស់ និងរបៀបជ្រើសរើសកម្រិតត្រឹមត្រូវសម្រាប់ដំណើរការរបស់អ្នក។",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k21",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k22",
+         "text": "កម្រិតបន្ទប់ស្អាតត្រូវបានកំណត់ដោយស្តង់ដារ ISO 14644 ដែលកំណត់បរិមាណអតិបរិមានៃភាគល្អិតក្នុងអាកាសក្នុងមួយម៉ែត្រគូប។ បន្ទប់ ISO 5 អនុញ្ញាតត្រឹមតែ 3,520 ភាគល្អិត ≥0.5μm ក្នុងមួយ m³ រីឯ ISO 8 អនុញ្ញាត 3,520,000 — ខុសគ្នាមួយពាន់ដង។",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k23",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k24",
+         "text": "មុនពេលរចនាបន្ទប់ស្អាត ត្រូវកំណត់កម្រិតដែលដំណើរការរបស់អ្នកពិតជាត្រូវការ។ ការជ្រើសរើសកម្រិតតឹងរឹងជាងតម្រូវការនឹងបង្កើនថ្លៃសាងសង់ និងប្រតិបត្តិការយ៉ាងច្រើន។",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:iso-14644-classes:en"
+   },
+   {
+    "id": "news:automatic-door-maintenance:en",
+    "slug": "automatic-door-maintenance",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Automatic Door Maintenance: 5 Essential Tips",
+     "date": "2025-08-05T09:00:00.000Z",
+     "excerpt": "Sensor calibration, rail lubrication, and seal inspection — simple routines that keep your automatic doors running smoothly for years.",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k25",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k26",
+         "text": "Automatic doors work hard every day, but a few simple routines keep them reliable for years. First, clean and calibrate motion sensors monthly — dust buildup is the most common cause of doors failing to open. Second, lubricate the overhead rail every 2-3 months with a silicone-based lubricant; never use oil-based products that attract dust.",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k27",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k28",
+         "text": "Third, inspect rubber seals and brushes for wear, replacing them before gaps form. Fourth, check safety sensors and emergency batteries quarterly. Finally, listen for unusual motor noises — they usually signal worn belts that are far cheaper to replace early.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "news:automatic-door-maintenance:zh",
+    "slug": "automatic-door-maintenance",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "自动感应门维护保养五大要点",
+     "date": "2025-08-05T09:00:00.000Z",
+     "excerpt": "传感器校准、导轨润滑与密封条检查——让自动门多年顺滑运行的简单日常。",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k29",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k30",
+         "text": "自动门每天都在高强度工作，但几个简单的习惯能让它多年可靠运行。首先，每月清洁并校准感应器——灰尘堆积是门无法开启最常见的原因。其次，每 2-3 个月用硅基润滑剂润滑顶部导轨，切勿使用会吸附灰尘的油性产品。",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k31",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k32",
+         "text": "第三，检查橡胶密封条与毛刷的磨损情况，在出现缝隙前更换。第四，每季度检查安全传感器与应急电池。最后，留意电机异响——通常意味着皮带磨损，早期更换成本低得多。",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:automatic-door-maintenance:en"
+   },
+   {
+    "id": "news:automatic-door-maintenance:km",
+    "slug": "automatic-door-maintenance",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ការថែរក្សាទ្វារស្វ័យប្រវត្តិ៖ គន្លឹះសំខាន់ 5",
+     "date": "2025-08-05T09:00:00.000Z",
+     "excerpt": "ការកំណត់ឧបករណ៍ចាប់សញ្ញា ការរំលឹករនាំ និងការពិនិត្យស៊ីល — ទម្លាប់សាមញ្ញដែលធ្វើឱ្យទ្វារស្វ័យប្រវត្តិដំណើរការរលូនច្រើនឆ្នាំ។",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k33",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k34",
+         "text": "ទ្វារស្វ័យប្រវត្តិធ្វើការងារធ្ងន់រាល់ថ្ងៃ ប៉ុន្តែទម្លាប់សាមញ្ញមួយចំនួនធ្វើឱ្យវាអាចទុកចិត្តបានច្រើនឆ្នាំ។ ទីមួយ សម្អាត និងកំណត់ឧបករណ៍ចាប់ចលនារៀងរាល់ខែ — ធូលីកកកុញជាមូលហេតុទូទៅបំផុតដែលធ្វើឱ្យទ្វារមិនបើក។ ទីពីរ រំលឹករនាំលើរៀងរាល់ 2-3 ខែម្តង ដោយប្រើទឹករំអិលស៊ីលីកុន មិនត្រូវប្រើផលិតផលប្រេងដែលទាក់ទាញធូលីឡើយ។",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k35",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k36",
+         "text": "ទីបី ពិនិត្យស៊ីលកៅស៊ូ និងជក់ ជំនួសមុនពេលមានគម្លាត។ ទីបួន ពិនិត្យឧបករណ៍ចាប់សញ្ញាសុវត្ថិភាព និងថ្មសង្គ្រោះបន្ទាន់រៀងរាល់ត្រីមាស។ ចុងក្រោយ ស្តាប់សំឡេងម៉ូទ័រខុសប្រក្រតី — ជាធម្មតាវាបង្ហាញពីខ្សែក្រវ៉ាត់អស់ ដែលតម្លៃជំនួសថោកជាងបើផ្លាស់ប្តូរឆាប់។",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:automatic-door-maintenance:en"
+   },
+   {
+    "id": "news:hospital-lab-door-guide:en",
+    "slug": "hospital-lab-door-guide",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Automatic Doors for Hospitals and Laboratories: A Buying Guide",
+     "date": "2025-07-30T09:00:00.000Z",
+     "excerpt": "Hermetic sealing, hands-free operation, and safety sensors — the key features to compare when choosing automatic doors for medical and laboratory environments.",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k37",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k38",
+         "text": "Hospitals and laboratories demand doors that prevent cross-contamination and keep air pressure differentials stable. Hermetic automatic doors with EPDM gaskets seal completely when closed, maintaining the positive or negative pressure required by isolation wards and labs.",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k39",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k40",
+         "text": "Look for touchless activation (motion sensors or knee switches), low-noise operators for patient comfort, and safety features such as anti-finger-trap sensors and emergency release functions. Fire-rated options are essential for corridors and escape routes.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "news:hospital-lab-door-guide:zh",
+    "slug": "hospital-lab-door-guide",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "医院与实验室自动门选型指南",
+     "date": "2025-07-30T09:00:00.000Z",
+     "excerpt": "气密密封、无接触操作与安全传感器——为医疗和实验室环境选择自动门时需要对比的关键特性。",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k41",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k42",
+         "text": "医院和实验室要求门能防止交叉污染并保持气压差稳定。带 EPDM 密封条的气密自动门关闭时完全密封，维持隔离病房和实验室所需的正压或负压。",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k43",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k44",
+         "text": "应选择无接触开启（运动传感器或膝部开关）、低噪音电机（提升患者舒适度），以及防夹手传感器、紧急逃生功能等安全配置。走廊和疏散通道场合还应选用防火等级产品。",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:hospital-lab-door-guide:en"
+   },
+   {
+    "id": "news:hospital-lab-door-guide:km",
+    "slug": "hospital-lab-door-guide",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "មគ្គុទ្ទេសក៍ជ្រើសរើសទ្វារស្វ័យប្រវត្តិសម្រាប់មន្ទីរពេទ្យ និងមន្ទីរពិសោធន៍",
+     "date": "2025-07-30T09:00:00.000Z",
+     "excerpt": "ការបិទជិតដោយខ្យល់ ការប្រតិបត្តិដោយគ្មានការប៉ះ និងឧបករណ៍ចាប់សញ្ញាសុវត្ថិភាព — លក្ខណៈសំខាន់ដែលត្រូវប្រៀបធៀបពេលជ្រើសរើសទ្វារស្វ័យប្រវត្តិសម្រាប់មន្ទីរពេទ្យ និងមន្ទីរពិសោធន៍។",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k45",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k46",
+         "text": "មន្ទីរពេទ្យ និងមន្ទីរពិសោធន៍ត្រូវការទ្វារដែលការពារការចម្លងឆ្លង និងរក្សាសម្ពាធខ្យល់ឱ្យមានស្ថិរភាព។ ទ្វារស្វ័យប្រវត្តិបិទជិតជាមួយប្រដាប់ EPDM បិទយ៉ាងពេញលេញពេលបិទ រក្សាសម្ពាធវិជ្ជមាន ឬអវិជ្ជមានដែលត្រូវការដោយបន្ទប់ដាច់ដោយឡែក និងមន្ទីរពិសោធន៍។",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k47",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k48",
+         "text": "គួរជ្រើសរើសការបើកដោយគ្មានការប៉ះ (ឧបករណ៍ចាប់ចលនា ឬកុងតាក់ជង្គង់) ម៉ូទ័រស្ងាត់សម្រាប់ការលួងលោមអ្នកជំងឺ និងលក្ខណៈសុវត្ថិភាពដូចជា ឧបករណ៍ការពារការគៀបម្រាម និងមុខងារបើកសង្គ្រោះបន្ទាន់។",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:hospital-lab-door-guide:en"
+   },
+   {
+    "id": "news:hepa-filter-replacement:en",
+    "slug": "hepa-filter-replacement",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "HEPA Filter Replacement: When and Why",
+     "date": "2025-07-22T09:00:00.000Z",
+     "excerpt": "Pressure differential readings and particle counts tell you when to replace HEPA filters — here is a practical guide for facility teams.",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k49",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k50",
+         "text": "HEPA filters do not fail on a fixed schedule — they fail when they can no longer hold the required efficiency. Monitor the pressure differential across the filter: a steady rise of 250-500 Pa above the rated value signals the filter is loading and approaching replacement.",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k51",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k52",
+         "text": "Particle counting provides the definitive check. If downstream particle counts exceed the cleanroom class limit despite normal airflow, replace the filter immediately. Always record filter life data — patterns help you predict replacement windows and budget maintenance accurately.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "news:hepa-filter-replacement:zh",
+    "slug": "hepa-filter-replacement",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "HEPA 过滤器更换周期指南",
+     "date": "2025-07-22T09:00:00.000Z",
+     "excerpt": "压差读数与粒子计数告诉你何时该更换 HEPA 过滤器——面向设施团队的实用指南。",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k53",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k54",
+         "text": "HEPA 过滤器没有固定的更换周期——当它无法维持所需效率时才需要更换。监测过滤器两侧压差：稳定上升至额定值 250-500 Pa 以上，说明滤芯正在堵塞、接近更换期。",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k55",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k56",
+         "text": "粒子计数是决定性检验。若下游粒子计数在风量正常时仍超出洁净室等级限值，应立即更换过滤器。务必记录滤芯寿命数据——规律能帮助您预测更换窗口、合理安排维护预算。",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:hepa-filter-replacement:en"
+   },
+   {
+    "id": "news:hepa-filter-replacement:km",
+    "slug": "hepa-filter-replacement",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "ការផ្លាស់ប្តូរតម្រង HEPA៖ ពេលណា និងហេតុអ្វី",
+     "date": "2025-07-22T09:00:00.000Z",
+     "excerpt": "ការអានលើកដងសម្ពាធ និងការរាប់ភាគល្អិតប្រាប់អ្នកពេលត្រូវផ្លាស់ប្តូរតម្រង HEPA — មគ្គុទ្ទេសក៍អនុវត្តន៍សម្រាប់ក្រុមស្ថានីយ។",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k57",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k58",
+         "text": "តម្រង HEPA មិនខូចតាមកាលវិភាគថេរទេ — វាខូចពេលមិនអាចរក្សាប្រសិទ្ធភាពដែលត្រូវការ។ តាមដានសម្ពាធឌីផេរ៉ង់ស្យែលលើតម្រង៖ ការកើនឡើង 250-500 Pa ពីតម្លៃកំណត់ បង្ហាញថាតម្រងកំពុងស្ទះ និងជិតដល់ពេលផ្លាស់ប្តូរ។",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k59",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k60",
+         "text": "ការរាប់ភាគល្អិតជាការត្រួតពិនិត្យច្បាស់លាស់បំផុត។ ប្រសិនបើចំនួនភាគល្អិតលើសកម្រិតបន្ទប់ស្អាត ទោះបីខ្យល់ធម្មតាក៏ដោយ សូមផ្លាស់ប្តូរតម្រងភ្លាមៗ។ តែងតែកត់ត្រាទិន្នន័យអាយុកាលតម្រង — គំរូជួយអ្នកទស្សន៍ទាយពេលផ្លាស់ប្តូរ និងរៀបចំថវិកាថែរក្សាបានត្រឹមត្រូវ។",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:hepa-filter-replacement:en"
+   },
+   {
+    "id": "news:food-cleanroom-hygienic-design:en",
+    "slug": "food-cleanroom-hygienic-design",
+    "status": "published",
+    "locale": "en",
+    "data": {
+     "title": "Hygienic Design Essentials for Food Industry Cleanrooms",
+     "date": "2025-06-18T09:00:00.000Z",
+     "excerpt": "Smooth surfaces, sealed joints, and washdown-ready materials — the fundamentals of hygienic cleanroom design for food production.",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k61",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k62",
+         "text": "Food cleanrooms must resist moisture, cleaning chemicals, and microbial growth. Wall panels with seamless joints and stainless-steel or powder-coated finishes prevent bacteria from lodging in crevices, while cove-base corners eliminate hard-to-clean right angles.",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k63",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k64",
+         "text": "Drainage, air handling, and equipment placement should all support washdown procedures. A hygienically designed cleanroom is easier to validate, cheaper to maintain, and safer for consumers.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "news:food-cleanroom-hygienic-design:zh",
+    "slug": "food-cleanroom-hygienic-design",
+    "status": "published",
+    "locale": "zh",
+    "data": {
+     "title": "食品行业洁净室的卫生设计要点",
+     "date": "2025-06-18T09:00:00.000Z",
+     "excerpt": "光滑表面、无缝接缝与可冲洗材料——食品生产洁净室卫生设计的基础。",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k65",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k66",
+         "text": "食品洁净室必须耐受潮湿、清洁化学品和微生物滋生。采用无缝接缝的墙板与不锈钢或粉末涂层饰面，可防止细菌藏匿于缝隙；圆弧角踢脚则消除难以清洁的直角。",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k67",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k68",
+         "text": "排水、空调与设备布局都应支持冲洗程序。卫生设计的洁净室更易验证、维护成本更低，也更安全。",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:food-cleanroom-hygienic-design:en"
+   },
+   {
+    "id": "news:food-cleanroom-hygienic-design:km",
+    "slug": "food-cleanroom-hygienic-design",
+    "status": "published",
+    "locale": "km",
+    "data": {
+     "title": "គោលការណ៍រចនាអនាម័យសម្រាប់បន្ទប់ស្អាតឧស្សាហកម្មអាហារ",
+     "date": "2025-06-18T09:00:00.000Z",
+     "excerpt": "ផ្ទៃរលោង សន្លាក់បិទជិត និងសម្ភារៈដែលអាចលាងសម្អាតបាន — មូលដ្ឋានគ្រឹះនៃការរចនាអនាម័យសម្រាប់ផលិតកម្មអាហារ។",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k69",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k70",
+         "text": "បន្ទប់ស្អាតអាហារត្រូវតែធន់នឹងសំណើម សារធាតុសម្អាត និងការលូតលាស់របស់មីក្រូប។ បន្ទះជញ្ជាំងដែលមានសន្លាក់គ្មានថ្នេរ និងផ្ទៃដែកអ៊ីណុក ឬលាបម្សៅ ការពារបាក់តេរីមិនឱ្យនៅតាមស្នាមប្រេះ រីឯជ្រុងរាងមូលក៏លុបបំបាត់មុំខាងស្តាំដែលពិបាកសម្អាត។",
+         "marks": []
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k71",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k72",
+         "text": "ប្រព័ន្ធបង្ហូរទឹក ខ្យល់អាកាស និងការដាក់ឧបករណ៍គួរគាំទ្រដល់ការលាងសម្អាត។ បន្ទប់ស្អាតដែលរចនាដោយអនាម័យ ងាយស្រួលក្នុងការធ្វើវាលីដាស្យុង ថោកជាងក្នុងការថែរក្សា និងមានសុវត្ថិភាពជាងសម្រាប់អ្នកប្រើប្រាស់។",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    "translationOf": "news:food-cleanroom-hygienic-design:en"
+   }
+  ]
+ }
+}

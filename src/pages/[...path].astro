@@ -1,0 +1,67 @@
+---
+/**
+ * One router for all three languages. English has no prefix; Chinese and
+ * Khmer live under /zh/ and /km/. EmDash's own routes (/_emdash/...) are
+ * registered by the integration and take priority over this catch-all.
+ */
+import { getEmDashEntry } from "emdash";
+import { isLocale, localize, DEFAULT_LOCALE, type Locale } from "../i18n";
+import CmsPage from "../views/CmsPage.astro";
+import NewsDetail from "../views/NewsDetail.astro";
+import NewsIndex from "../views/NewsIndex.astro";
+import ProductDetail from "../views/ProductDetail.astro";
+import ProductsIndex from "../views/ProductsIndex.astro";
+import ProjectDetail from "../views/ProjectDetail.astro";
+import ProjectsIndex from "../views/ProjectsIndex.astro";
+
+const SLUG = /^[a-z0-9][a-z0-9_-]*$/i;
+let segments = (Astro.params.path ?? "").split("/").filter(Boolean).map((s) => {
+	try {
+		return decodeURIComponent(s);
+	} catch {
+		return s;
+	}
+});
+let locale: Locale = DEFAULT_LOCALE;
+if (isLocale(segments[0])) {
+	if (segments[0] === DEFAULT_LOCALE) {
+		return Astro.redirect("/" + segments.slice(1).join("/") + Astro.url.search, 301);
+	}
+	locale = segments[0];
+	segments = segments.slice(1);
+}
+if (segments.some((s) => !SLUG.test(s)) || segments.length > 2) return Astro.rewrite("/404");
+
+const [first, second] = segments;
+if (first === "home" && !second) return Astro.redirect(localize("/", locale) + Astro.url.search, 301);
+
+let view: "page" | "products" | "product" | "news" | "article" | "projects" | "project" | null = null;
+if (!first) view = "page";
+else if (first === "products") view = second ? "product" : "products";
+else if (first === "news") view = second ? "article" : "news";
+else if (first === "projects") view = second ? "project" : "projects";
+else if (!second) view = "page";
+if (!view) return Astro.rewrite("/404");
+
+// Single entries must exist in this locale (or its fallback) before rendering.
+const lookup: Record<string, [string, string] | undefined> = {
+	page: first ? ["pages", first] : undefined,
+	product: ["products", second!],
+	article: ["news", second!],
+	project: ["projects", second!],
+};
+const target = lookup[view];
+if (target) {
+	const { entry, error } = await getEmDashEntry(target[0] as any, target[1], { locale });
+	if (error) throw error;
+	if (!entry) return Astro.rewrite("/404");
+}
+---
+
+{view === "page" && <CmsPage slug={first ?? "home"} locale={locale} />}
+{view === "products" && <ProductsIndex locale={locale} />}
+{view === "product" && <ProductDetail slug={second!} locale={locale} />}
+{view === "news" && <NewsIndex locale={locale} />}
+{view === "article" && <NewsDetail slug={second!} locale={locale} />}
+{view === "projects" && <ProjectsIndex locale={locale} />}
+{view === "project" && <ProjectDetail slug={second!} locale={locale} />}

@@ -1,0 +1,31 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import { Icon } from "astro-iconset/components";
+import { localeFromPath, localize, t } from "../../i18n";
+import { listNews } from "../../lib/content";
+import CardGrid from "../crown/CardGrid.astro";
+import NewsCard from "../crown/NewsCard.astro";
+import SectionHeader from "../crown/SectionHeader.astro";
+
+type Props = BlockComponentProps<any>;
+const { value } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const { entries, cacheHint } = await listNews(locale, value.limit || 3);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+{
+	entries.length > 0 && (
+		<section id={value.anchor_id || undefined} class="sheet-section crown-section">
+			<div class="container">
+				<SectionHeader eyebrow={value.eyebrow} headline={value.headline} subheadline={value.subheadline} />
+				<CardGrid>{entries.map((n) => <NewsCard item={n} locale={locale} />)}</CardGrid>
+				<p class="crown-more">
+					<a class="btn btn-secondary" href={localize("/news", locale)}>
+						{t("allNews", locale)} <Icon name="ph:arrow-right" aria-hidden="true" />
+					</a>
+				</p>
+			</div>
+		</section>
+	)
+}

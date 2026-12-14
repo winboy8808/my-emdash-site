@@ -1,0 +1,82 @@
+---
+import { Icon } from "astro-iconset/components";
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import { lines, localize, t, type Locale } from "../i18n";
+import { hasImage, type Entry, type ProjectData } from "../lib/content";
+
+interface Props {
+	slug: string;
+	locale: Locale;
+}
+const { slug, locale } = Astro.props;
+const { entry, error, cacheHint } = await getEmDashEntry("projects" as any, slug, { locale });
+if (error) throw error;
+if (!entry) throw new Error("not found");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const item = entry as unknown as Entry<ProjectData>;
+const d = item.data;
+const seo = getSeoMeta(entry as any, {
+	siteUrl: Astro.url.origin,
+	path: localize(`/projects/${item.id}`, locale),
+	defaultDescription: d.summary || undefined,
+});
+const facts = (
+	[
+		["client", d.client],
+		["location", d.location],
+		["industry", d.industry],
+		["year", d.year],
+	] as const
+).filter(([, v]) => v);
+const scope = lines(d.scope);
+---
+
+<Base
+	locale={locale}
+	title={seo.title}
+	pageTitle={d.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "projects", id: d.id, slug: item.id }}
+>
+	<article class="container crown-page">
+		<nav class="crumbs" aria-label="Breadcrumb">
+			<a href={localize("/projects", locale)}><Icon name="ph:arrow-left" aria-hidden="true" /> {t("backToProjects", locale)}</a>
+		</nav>
+		<h1 class="display article__title" {...item.edit.title}>{d.title}</h1>
+		{d.summary && <p class="lead">{d.summary}</p>}
+		{hasImage(d.image) && <div class="article__media"><Image image={d.image as any} sizes="(max-width: 1200px) 100vw, 1100px" /></div>}
+		<div class="product__grid">
+			<div class="prose" {...item.edit.body}><PortableText value={(d.body ?? []) as any} /></div>
+			<aside>
+				{
+					facts.length > 0 && (
+						<table class="specs">
+							<tbody>
+								{facts.map(([k, v]) => (
+									<tr><th scope="row">{t(k, locale)}</th><td>{v}</td></tr>
+								))}
+							</tbody>
+						</table>
+					)
+				}
+				{
+					scope.length > 0 && (
+						<>
+							<h2 class="product__h2">{t("scope", locale)}</h2>
+							<ul class="checks" role="list">
+								{scope.map((s) => (
+									<li><Icon name="ph:check-circle" aria-hidden="true" /> {s}</li>
+								))}
+							</ul>
+						</>
+					)
+				}
+			</aside>
+		</div>
+	</article>
+</Base>

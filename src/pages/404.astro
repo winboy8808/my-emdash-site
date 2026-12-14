@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { localeFromPath, localize, t } from "../i18n";
+
+const locale = localeFromPath((Astro as any).originPathname ?? Astro.url.pathname);
+Astro.response.status = 404;
+---
+
+<Base title={t("notFound", locale)} locale={locale} robots="noindex">
+	<section class="container empty-state">
+		<p class="display not-found__code">404</p>
+		<h1 class="display empty-state__title">{t("notFound", locale)}</h1>
+		<p class="lead">{t("notFoundBody", locale)}</p>
+		<div class="actions">
+			<a href={localize("/", locale)} class="btn btn-lg">{t("backHome", locale)}</a>
+			<a href={localize("/products", locale)} class="btn btn-lg btn-secondary">{t("allProducts", locale)}</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.not-found__code {
+		font-size: clamp(120px, 22vw, 240px);
+		line-height: 0.85;
+		color: var(--color-muted);
+	}
+</style>

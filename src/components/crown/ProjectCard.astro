@@ -1,0 +1,38 @@
+---
+import { Icon } from "astro-iconset/components";
+import { Image } from "emdash/ui";
+import { localize, t, type Locale } from "../../i18n";
+import { hasImage, type Entry, type ProjectData } from "../../lib/content";
+
+interface Props {
+	item: Entry<ProjectData>;
+	locale: Locale;
+}
+const { item, locale } = Astro.props;
+const d = item.data;
+const href = localize(`/projects/${item.id}`, locale);
+const meta = [d.industry, d.location, d.year].filter(Boolean).join(" · ");
+---
+
+<li class="card card--lift pcard">
+	<a href={href} class="pcard__link">
+		<div class="pcard__media">
+			{
+				hasImage(d.image) ? (
+					<Image image={d.image as any} sizes="(max-width: 960px) 100vw, 380px" />
+				) : (
+					<div class="pcard__placeholder" aria-hidden="true"><span>{d.title}</span></div>
+				)
+			}
+		</div>
+		<div class="pcard__body">
+			{meta && <p class="ncard__date">{meta}</p>}
+			<h3 class="pcard__title">{d.title}</h3>
+			{d.summary && <p class="pcard__summary">{d.summary}</p>}
+			<span class="pcard__more">
+				{t("viewDetails", locale)}
+				<Icon name="ph:arrow-right" aria-hidden="true" />
+			</span>
+		</div>
+	</a>
+</li>

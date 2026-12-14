@@ -1,0 +1,48 @@
+---
+import { Icon } from "astro-iconset/components";
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import { formatDate, localize, t, type Locale } from "../i18n";
+import { hasImage, type Entry, type NewsData } from "../lib/content";
+
+interface Props {
+	slug: string;
+	locale: Locale;
+}
+const { slug, locale } = Astro.props;
+const { entry, error, cacheHint } = await getEmDashEntry("news" as any, slug, { locale });
+if (error) throw error;
+if (!entry) throw new Error("not found");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const item = entry as unknown as Entry<NewsData>;
+const d = item.data;
+const seo = getSeoMeta(entry as any, {
+	siteUrl: Astro.url.origin,
+	path: localize(`/news/${item.id}`, locale),
+	defaultDescription: d.excerpt || undefined,
+});
+const date = formatDate(d.date ?? d.publishedAt, locale);
+---
+
+<Base
+	locale={locale}
+	title={seo.title}
+	pageTitle={d.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "news", id: d.id, slug: item.id }}
+>
+	<article class="container container--narrow crown-page">
+		<nav class="crumbs" aria-label="Breadcrumb">
+			<a href={localize("/news", locale)}><Icon name="ph:arrow-left" aria-hidden="true" /> {t("backToNews", locale)}</a>
+		</nav>
+		{date && <p class="ncard__date">{date}</p>}
+		<h1 class="display article__title" {...item.edit.title}>{d.title}</h1>
+		{d.excerpt && <p class="lead">{d.excerpt}</p>}
+		{hasImage(d.image) && <div class="article__media"><Image image={d.image as any} sizes="(max-width: 800px) 100vw, 760px" /></div>}
+		<div class="prose" {...item.edit.body}><PortableText value={(d.body ?? []) as any} /></div>
+	</article>
+</Base>

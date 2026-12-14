@@ -1,0 +1,132 @@
+---
+import { Icon } from "astro-iconset/components";
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import CardGrid from "../components/crown/CardGrid.astro";
+import InquiryForm from "../components/crown/InquiryForm.astro";
+import ProductCard from "../components/crown/ProductCard.astro";
+import SectionHeader from "../components/crown/SectionHeader.astro";
+import { CONTACT, lines, localize, paragraphs, t, type Locale } from "../i18n";
+import { hasImage, listProducts, type Entry, type ProductData } from "../lib/content";
+
+interface Props {
+	slug: string;
+	locale: Locale;
+}
+const { slug, locale } = Astro.props;
+const { entry, error, cacheHint } = await getEmDashEntry("products" as any, slug, { locale });
+if (error) throw error;
+if (!entry) throw new Error("not found");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const product = entry as unknown as Entry<ProductData>;
+const d = product.data;
+const path = localize(`/products/${product.id}`, locale);
+const seo = getSeoMeta(entry as any, { siteUrl: Astro.url.origin, path, defaultDescription: d.summary || undefined });
+const specs = (d.specs ?? []).filter((s) => s?.label && s?.value);
+const features = lines(d.features);
+const applications = lines(d.applications);
+const { entries: all } = await listProducts(locale);
+const idx = all.findIndex((p) => p.id === product.id);
+const related = [1, 2, 3].map((n) => all[(idx + n) % all.length]).filter((p) => p && p.id !== product.id);
+const quoteHref = `${localize("/contact", locale)}?product=${encodeURIComponent(product.id)}#inquiry`;
+---
+
+<Base
+	locale={locale}
+	title={seo.title}
+	pageTitle={d.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "products", id: d.id, slug: product.id }}
+>
+	<article class="container crown-page product">
+		<nav class="crumbs" aria-label="Breadcrumb">
+			<a href={localize("/products", locale)}><Icon name="ph:arrow-left" aria-hidden="true" /> {t("allProducts", locale)}</a>
+		</nav>
+		<header class="product__head">
+			<div class="product__media">
+				{
+					hasImage(d.image) ? (
+						<Image image={d.image as any} sizes="(max-width: 960px) 100vw, 600px" />
+					) : (
+						<div class="pcard__placeholder product__placeholder" aria-hidden="true"><span>{d.title}</span></div>
+					)
+				}
+			</div>
+			<div class="product__intro">
+				{d.tag && <p class="eyebrow" {...product.edit.tag}>{d.tag}</p>}
+				<h1 class="display product__title" {...product.edit.title}>{d.title}</h1>
+				{d.summary && <p class="lead" {...product.edit.summary}>{d.summary}</p>}
+				<div class="actions">
+					<a class="btn btn-lg" href={quoteHref}>{t("requestQuote", locale)}</a>
+					<a class="btn btn-lg btn-secondary" href={CONTACT.telegram} target="_blank" rel="noopener noreferrer">
+						<Icon name="ph:telegram-logo" aria-hidden="true" /> {t("chatTelegram", locale)}
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<div class="product__grid">
+			<section class="product__section">
+				<h2 class="product__h2">{t("overview", locale)}</h2>
+				<div class="prose" {...product.edit.intro}>{paragraphs(d.intro).map((p) => <p>{p}</p>)}</div>
+				{
+					features.length > 0 && (
+						<>
+							<h2 class="product__h2">{t("features", locale)}</h2>
+							<ul class="checks" role="list">
+								{features.map((f) => (
+									<li><Icon name="ph:check-circle" aria-hidden="true" /> {f}</li>
+								))}
+							</ul>
+						</>
+					)
+				}
+				{
+					applications.length > 0 && (
+						<>
+							<h2 class="product__h2">{t("applications", locale)}</h2>
+							<ul class="chips" role="list">{applications.map((a) => <li>{a}</li>)}</ul>
+						</>
+					)
+				}
+			</section>
+			<aside class="product__section">
+				<h2 class="product__h2">{t("specs", locale)}</h2>
+				{
+					specs.length > 0 ? (
+						<table class="specs">
+							<tbody>
+								{specs.map((s) => (
+									<tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>
+								))}
+							</tbody>
+						</table>
+					) : (
+						<p class="card specs__empty">{t("specsOnRequest", locale)}</p>
+					)
+				}
+			</aside>
+		</div>
+	</article>
+
+	<section id="inquiry" class="sheet sheet--sunken sheet-section">
+		<div class="container container--narrow sheet-body">
+			<SectionHeader headline={t("needQuote", locale)} subheadline={t("needQuoteBody", locale)} />
+			<InquiryForm locale={locale} selected={product.id} />
+		</div>
+	</section>
+
+	{
+		related.length > 0 && (
+			<section class="container crown-section">
+				<SectionHeader headline={t("related", locale)} />
+				<CardGrid>{related.map((p) => <ProductCard product={p} locale={locale} />)}</CardGrid>
+			</section>
+		)
+	}
+</Base>

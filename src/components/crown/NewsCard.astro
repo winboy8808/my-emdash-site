@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-iconset/components";
+import { Image } from "emdash/ui";
+import { formatDate, localize, t, type Locale } from "../../i18n";
+import { hasImage, type Entry, type NewsData } from "../../lib/content";
+
+interface Props {
+	item: Entry<NewsData>;
+	locale: Locale;
+}
+const { item, locale } = Astro.props;
+const d = item.data;
+const href = localize(`/news/${item.id}`, locale);
+const date = formatDate(d.date ?? d.publishedAt, locale);
+---
+
+<li class="card card--lift ncard">
+	<a href={href} class="ncard__link">
+		{
+			hasImage(d.image) && (
+				<div class="ncard__media">
+					<Image image={d.image as any} sizes="(max-width: 960px) 100vw, 380px" />
+				</div>
+			)
+		}
+		<div class="ncard__body">
+			{date && <time class="ncard__date">{date}</time>}
+			<h3 class="ncard__title">{d.title}</h3>
+			{d.excerpt && <p class="ncard__excerpt">{d.excerpt}</p>}
+			<span class="pcard__more">
+				{t("readMore", locale)}
+				<Icon name="ph:arrow-right" aria-hidden="true" />
+			</span>
+		</div>
+	</a>
+</li>
