@@ -99,3 +99,11 @@ html[data-lang="km"] :is(h1, h2, h3, .display, .section-headline) {
 		display: none;
 	}
 }
+
+/* 菜单毛玻璃：手机菜单与语言菜单 */
+:root .site-header .nav__panel,
+:root .site-header .lang__menu {
+	background: var(--glass-bg);
+	-webkit-backdrop-filter: saturate(1.6) blur(18px);
+	backdrop-filter: saturate(1.6) blur(18px);
+}
