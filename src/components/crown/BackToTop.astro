@@ -1,0 +1,23 @@
+---
+// 回到顶部按钮：页面下滑后出现，点击平滑回到顶部（减少动效时直接跳转）
+---
+<button type="button" class="back-to-top" aria-label="Back to top" data-back-to-top hidden>
+	<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M12 19V5M5 12l7-7 7 7" />
+	</svg>
+</button>
+
+<script>
+	const btn = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+	if (btn) {
+		const update = () => {
+			btn.hidden = window.scrollY < 400;
+		};
+		btn.addEventListener("click", () => {
+			const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+		});
+		window.addEventListener("scroll", update, { passive: true });
+		update();
+	}
+</script>

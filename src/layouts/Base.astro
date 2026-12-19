@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-iconset/components";
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import BackToTop from "../components/crown/BackToTop.astro";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { CONTACT, LANG_LABELS, LOCALES, localeFromPath, localize, stripLocale, t, type Locale } from "../i18n";
@@ -313,6 +314,7 @@ const wordmarkLength = [...siteTitle].length;
 		</footer>
 
 		<EmDashBodyEnd page={pageCtx} />
+		<BackToTop />
 
 		<script>
 			// Theme switcher
